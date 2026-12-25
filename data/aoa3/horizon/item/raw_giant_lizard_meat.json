@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:apple",
+ "components": {
+  "minecraft:food": {
+   "nutrition": 2,
+   "saturation": 1.6
+  },
+  "minecraft:item_model": "aoa3:raw_giant_lizard_meat"
+ }
+}

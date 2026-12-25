@@ -1,0 +1,6 @@
+{
+ "template": "minecraft:paper",
+ "components": {
+  "minecraft:item_model": "aoa3:blue_mega_rune_fragment"
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:villager",
+ "attributes": {
+  "minecraft:movement_speed": 0.23,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 0.5625,
+ "height": 1.875
+}

@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:spider",
+ "attributes": {
+  "minecraft:max_health": 29.0,
+  "minecraft:attack_damage": 5.5,
+  "minecraft:follow_range": 32.0
+ },
+ "width": 0.75,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/precasia/attercopus",
+ "model": "aoa3:attercopus#main"
+}

@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:apple",
+ "components": {
+  "minecraft:food": {
+   "nutrition": 7,
+   "saturation": 4.2
+  },
+  "minecraft:item_model": "aoa3:cooked_charger_shank"
+ }
+}

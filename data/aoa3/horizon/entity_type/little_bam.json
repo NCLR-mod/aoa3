@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 10.0,
+  "minecraft:movement_speed": 0.32,
+  "minecraft:follow_range": 14.0
+ },
+ "fire_immune": true,
+ "width": 0.75,
+ "height": 10.5,
+ "texture": "aoa3:entity/mob/nether/little_bam",
+ "model": "aoa3:little_bam#main"
+}

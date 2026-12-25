@@ -1,0 +1,1 @@
+{"category":"misc","key":{"A":"minecraft:emerald","B":"minecraft:leather","C":"aoa3:torn_cloth","D":"minecraft:diamond","E":"minecraft:bone"},"pattern":["ABA","CDC","EBE"],"result":{"id":"aoa3:troll_idol","nbt":"{Damage:19}"},"type":"minecraft:crafting_shaped"}

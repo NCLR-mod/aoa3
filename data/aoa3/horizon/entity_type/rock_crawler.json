@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 70.0,
+  "minecraft:movement_speed": 0.29,
+  "minecraft:attack_damage": 7.0,
+  "minecraft:knockback_resistance": 0.1,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 16.0,
+ "height": 1.0,
+ "texture": "aoa3:entity/mob/deeplands/rock_crawler",
+ "model": "aoa3:rock_crawler#main"
+}

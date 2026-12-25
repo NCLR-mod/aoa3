@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:hydrone"
+  },
+  "minecraft:item_model": "aoa3:hydrone_spawn_egg"
+ }
+}

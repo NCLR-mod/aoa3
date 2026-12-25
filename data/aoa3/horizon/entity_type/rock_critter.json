@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 75.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:attack_damage": 7.0,
+  "minecraft:knockback_resistance": 0.1,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/deeplands/rock_critter",
+ "model": "aoa3:rock_critter#main"
+}

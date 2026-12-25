@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:iron_leggings",
+ "components": {
+  "minecraft:equippable": {
+   "slot": "legs",
+   "asset_id": "aoa3:hydroplate"
+  },
+  "minecraft:max_damage": 300,
+  "minecraft:item_model": "aoa3:hydroplate_leggings"
+ },
+ "max_stack_size": 1
+}

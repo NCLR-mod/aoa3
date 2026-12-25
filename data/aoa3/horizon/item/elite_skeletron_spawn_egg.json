@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:elite_skeletron"
+  },
+  "minecraft:item_model": "aoa3:elite_skeletron_spawn_egg"
+ }
+}

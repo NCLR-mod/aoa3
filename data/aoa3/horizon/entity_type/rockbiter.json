@@ -1,0 +1,15 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 60.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:attack_damage": 7.0,
+  "minecraft:knockback_resistance": 0.2,
+  "minecraft:follow_range": 16.0,
+  "minecraft:armor": 1.5
+ },
+ "width": 1.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/deeplands/rockbiter",
+ "model": "aoa3:rockbiter#main"
+}

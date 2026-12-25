@@ -1,0 +1,16 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 140.0,
+  "minecraft:movement_speed": 0.32,
+  "minecraft:attack_damage": 11.0,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 40.0,
+  "minecraft:armor": 10.0,
+  "minecraft:armor_toughness": 5.0
+ },
+ "width": 1.5,
+ "height": 3.375,
+ "texture": "aoa3:entity/mob/overworld/wood_giant",
+ "model": "aoa3:wood_giant#main"
+}

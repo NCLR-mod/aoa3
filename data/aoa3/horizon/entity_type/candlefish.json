@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:salmon",
+ "attributes": {
+  "minecraft:max_health": 4.0
+ },
+ "fire_immune": true,
+ "width": 0.7,
+ "height": 0.4,
+ "texture": "aoa3:entity/animal/fish/candlefish",
+ "model": "aoa3:candlefish#main"
+}

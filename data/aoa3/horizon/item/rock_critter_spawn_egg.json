@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:rock_critter"
+  },
+  "minecraft:item_model": "aoa3:rock_critter_spawn_egg"
+ }
+}

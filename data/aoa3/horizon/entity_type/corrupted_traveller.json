@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:villager",
+ "attributes": {
+  "minecraft:max_health": 50.0,
+  "minecraft:movement_speed": 0.329,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 0.5625,
+ "height": 2.0,
+ "texture": "aoa3:entity/npc/trader/corrupted_traveller",
+ "model": "aoa3:corrupted_traveller#main"
+}

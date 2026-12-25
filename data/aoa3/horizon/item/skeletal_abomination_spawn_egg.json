@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:skeletal_abomination"
+  },
+  "minecraft:item_model": "aoa3:skeletal_abomination_spawn_egg"
+ }
+}

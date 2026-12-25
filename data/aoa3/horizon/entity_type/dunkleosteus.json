@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:drowned",
+ "attributes": {
+  "minecraft:max_health": 70.0,
+  "minecraft:movement_speed": 1.2,
+  "minecraft:attack_damage": 7.0,
+  "minecraft:knockback_resistance": 0.9,
+  "minecraft:follow_range": 32.0
+ },
+ "width": 1.3125,
+ "height": 1.59375,
+ "texture": "aoa3:entity/mob/precasia/dunkleosteus",
+ "model": "aoa3:dunkleosteus#main"
+}

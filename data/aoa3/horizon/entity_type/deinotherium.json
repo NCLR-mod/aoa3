@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 95.0,
+  "minecraft:movement_speed": 0.2,
+  "minecraft:attack_damage": 8.0,
+  "minecraft:knockback_resistance": 0.9,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 1.5,
+ "height": 3.125,
+ "texture": "aoa3:entity/animal/precasia/deinotherium",
+ "model": "aoa3:deinotherium#main"
+}

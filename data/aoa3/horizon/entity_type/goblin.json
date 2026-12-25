@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:pillager",
+ "attributes": {
+  "minecraft:max_health": 20.0,
+  "minecraft:movement_speed": 0.29,
+  "minecraft:attack_damage": 4.0,
+  "minecraft:follow_range": 12.0
+ },
+ "width": 0.6,
+ "height": 1.8,
+ "texture": "aoa3:entity/mob/overworld/goblin",
+ "model": "aoa3:goblin#main"
+}

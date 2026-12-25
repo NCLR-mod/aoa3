@@ -1,0 +1,7 @@
+{
+ "template": "minecraft:crossbow",
+ "components": {
+  "minecraft:item_model": "aoa3:waterlogged_coral_crossbow"
+ },
+ "max_stack_size": 1
+}

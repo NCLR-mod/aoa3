@@ -1,0 +1,16 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 275.0,
+  "minecraft:movement_speed": 0.31,
+  "minecraft:attack_damage": 15.0,
+  "minecraft:knockback_resistance": 0.9,
+  "minecraft:follow_range": 100.0,
+  "minecraft:armor": 10.0,
+  "minecraft:armor_toughness": 10.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/boss/smash/smash",
+ "model": "aoa3:smash#main"
+}

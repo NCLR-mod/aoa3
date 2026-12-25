@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:night_watcher"
+  },
+  "minecraft:item_model": "aoa3:night_watcher_spawn_egg"
+ }
+}

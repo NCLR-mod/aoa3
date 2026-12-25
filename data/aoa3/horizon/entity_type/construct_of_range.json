@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:iron_golem",
+ "attributes": {
+  "minecraft:max_health": 70.0,
+  "minecraft:movement_speed": 0.207,
+  "minecraft:knockback_resistance": 0.3,
+  "minecraft:follow_range": 24.0,
+  "minecraft:armor": 3.0
+ },
+ "width": 1.7,
+ "height": 1.5
+}

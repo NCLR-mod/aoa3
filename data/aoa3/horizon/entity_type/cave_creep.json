@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 65.0,
+  "minecraft:movement_speed": 0.295,
+  "minecraft:attack_damage": 7.5,
+  "minecraft:knockback_resistance": 0.6,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/deeplands/cave_creep",
+ "model": "aoa3:cave_creep#main"
+}

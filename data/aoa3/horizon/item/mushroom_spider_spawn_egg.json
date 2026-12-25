@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:mushroom_spider"
+  },
+  "minecraft:item_model": "aoa3:mushroom_spider_spawn_egg"
+ }
+}

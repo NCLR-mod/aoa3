@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:spider",
+ "attributes": {
+  "minecraft:max_health": 61.0,
+  "minecraft:movement_speed": 0.28,
+  "minecraft:attack_damage": 7.5,
+  "minecraft:knockback_resistance": 0.1
+ },
+ "width": 1.4,
+ "height": 0.8125
+}

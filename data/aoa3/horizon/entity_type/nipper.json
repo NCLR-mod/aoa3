@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 45.0,
+  "minecraft:movement_speed": 0.29,
+  "minecraft:attack_damage": 8.0,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/deeplands/nipper",
+ "model": "aoa3:nipper#main"
+}

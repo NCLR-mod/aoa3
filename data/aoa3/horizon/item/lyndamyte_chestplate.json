@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:iron_chestplate",
+ "components": {
+  "minecraft:equippable": {
+   "slot": "chest",
+   "asset_id": "aoa3:lyndamyte"
+  },
+  "minecraft:max_damage": 300,
+  "minecraft:item_model": "aoa3:lyndamyte_chestplate"
+ },
+ "max_stack_size": 1
+}

@@ -1,0 +1,91 @@
+{
+ "carvers": [],
+ "downfall": 0.8,
+ "effects": {
+  "fog_color": 11390207,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "music": {
+   "max_delay": 24000,
+   "min_delay": 12000,
+   "replace_current_music": false,
+   "sound": "minecraft:music.overworld.forest"
+  },
+  "sky_color": 8041471,
+  "water_color": 4165346,
+  "water_fog_color": 331317
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "has_precipitation": true,
+ "spawn_costs": {},
+ "spawners": {
+  "ambient": [],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "minecraft:sniffer",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 50
+   },
+   {
+    "type": "aoa3:deinotherium",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 100
+   }
+  ],
+  "misc": [],
+  "monster": [
+   {
+    "type": "aoa3:spinoledon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 50
+   },
+   {
+    "type": "aoa3:smilodon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 80
+   },
+   {
+    "type": "aoa3:veloraptor",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 100
+   },
+   {
+    "type": "aoa3:attercopus",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 100
+   }
+  ],
+  "underground_water_creature": [],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "temperature": 0.75,
+ "attributes": {
+  "minecraft:visual/fog_color": "#adccff",
+  "minecraft:visual/sky_color": "#7ab3ff",
+  "minecraft:visual/water_fog_color": "#050e35"
+ }
+}

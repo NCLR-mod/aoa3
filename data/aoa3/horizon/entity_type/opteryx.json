@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:parrot",
+ "attributes": {
+  "minecraft:max_health": 34.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:knockback_resistance": 0.4,
+  "minecraft:follow_range": 32.0
+ },
+ "width": 0.5,
+ "height": 1.25,
+ "texture": "aoa3:entity/animal/precasia/opteryx",
+ "model": "aoa3:opteryx#main"
+}

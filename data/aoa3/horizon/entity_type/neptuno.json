@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 132.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:attack_damage": 15.0,
+  "minecraft:knockback_resistance": 0.4,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 0.85,
+ "height": 2.875,
+ "texture": "aoa3:entity/mob/lborean/neptuno",
+ "model": "aoa3:neptuno#main"
+}

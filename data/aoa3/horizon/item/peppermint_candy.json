@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:apple",
+ "components": {
+  "minecraft:food": {
+   "nutrition": 1,
+   "saturation": 0.4
+  },
+  "minecraft:item_model": "aoa3:peppermint_candy"
+ }
+}

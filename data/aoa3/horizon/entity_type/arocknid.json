@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 75.0,
+  "minecraft:movement_speed": 0.295,
+  "minecraft:attack_damage": 8.0,
+  "minecraft:knockback_resistance": 0.8,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 0.875,
+ "height": 1.0,
+ "texture": "aoa3:entity/mob/deeplands/arocknid",
+ "model": "aoa3:arocknid#main"
+}

@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:creeper",
+ "attributes": {
+  "minecraft:max_health": 23.0,
+  "minecraft:movement_speed": 0.3,
+  "minecraft:follow_range": 12.0
+ },
+ "width": 0.5,
+ "height": 1.75,
+ "texture": "aoa3:entity/mob/overworld/bomb_carrier",
+ "model": "aoa3:bomb_carrier#main"
+}

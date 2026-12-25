@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:iron_helmet",
+ "components": {
+  "minecraft:equippable": {
+   "slot": "head",
+   "asset_id": "aoa3:battleborn"
+  },
+  "minecraft:max_damage": 300,
+  "minecraft:item_model": "aoa3:battleborn_helmet"
+ },
+ "max_stack_size": 1
+}

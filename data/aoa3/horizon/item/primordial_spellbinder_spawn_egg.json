@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:primordial_spellbinder"
+  },
+  "minecraft:item_model": "aoa3:primordial_spellbinder_spawn_egg"
+ }
+}

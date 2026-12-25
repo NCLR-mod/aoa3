@@ -1,0 +1,8 @@
+{
+ "template": "minecraft:cow",
+ "attributes": {
+  "minecraft:movement_speed": 0.3
+ },
+ "width": 0.375,
+ "height": 1.25
+}

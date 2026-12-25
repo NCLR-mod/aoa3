@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:cow",
+ "attributes": {
+  "minecraft:max_health": 5.0,
+  "minecraft:armor": 4.0
+ },
+ "width": 0.375,
+ "height": 0.4375
+}

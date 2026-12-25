@@ -1,0 +1,16 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 1510.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 100.0,
+  "minecraft:armor": 15.0,
+  "minecraft:armor_toughness": 30.0
+ },
+ "fire_immune": true,
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/boss/king_bambambam/elite_king_bambambam",
+ "model": "aoa3:elite_king_bambambam#main"
+}

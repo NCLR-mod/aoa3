@@ -1,0 +1,67 @@
+{
+ "carvers": [],
+ "downfall": 0.5,
+ "effects": {
+  "fog_color": 14740735,
+  "foliage_color": 5997141,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "particle": {
+   "options": {
+    "type": "minecraft:ash"
+   },
+   "probability": 0.001
+  },
+  "sky_color": 11389439,
+  "water_color": 9152480,
+  "water_fog_color": 1776435
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "has_precipitation": false,
+ "spawn_costs": {},
+ "spawners": {
+  "ambient": [],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "aoa3:horndron",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 100
+   },
+   {
+    "type": "aoa3:deinotherium",
+    "maxCount": 3,
+    "minCount": 1,
+    "weight": 100
+   }
+  ],
+  "misc": [],
+  "monster": [],
+  "underground_water_creature": [],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "temperature": 1.0,
+ "attributes": {
+  "minecraft:visual/fog_color": "#e0ecff",
+  "minecraft:visual/sky_color": "#adc9ff",
+  "minecraft:visual/water_fog_color": "#1b1b33"
+ }
+}

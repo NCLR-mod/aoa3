@@ -1,0 +1,15 @@
+id = "aoa3"
+name = "Advent of Ascension 3"
+version = "3.7.1+1.20.1-horizon.1"
+description = "Adventure and dimension mod: Nevermine / Advent of Ascension 3 ported from the 1.20.1 Forge source and official 3.7.1 resources."
+authors = ["Tslat and contributors (original); Horizon port"]
+license = "All Rights Reserved"
+homepage = "https://github.com/Tslat/Advent-Of-Ascension"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+wasm_call_budget_ms = 5000
+
+[wasm]
+sha512 = "6d221510ee07ccf2fbcb099796ea63d06096055a74960af53e12fa93e0b290263fa64d78ed0783c71b747ce136b9cfc01f962e32aee349dd92233bb4d1f69eea"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 135.0,
+  "minecraft:movement_speed": 0.0,
+  "minecraft:attack_damage": 13.5,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 1.0,
+ "height": 0.5625,
+ "texture": "aoa3:entity/mob/lborean/muncher",
+ "model": "aoa3:muncher#main"
+}

@@ -1,0 +1,16 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 100.0,
+  "minecraft:attack_damage": 14.0,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 24.0,
+  "minecraft:armor": 15.0,
+  "minecraft:armor_toughness": 10.0
+ },
+ "fire_immune": true,
+ "width": 1.25,
+ "height": 3.75,
+ "texture": "aoa3:entity/mob/nether/infernal",
+ "model": "aoa3:infernal#main"
+}

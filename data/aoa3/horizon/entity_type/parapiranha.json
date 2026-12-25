@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:salmon",
+ "attributes": {
+  "minecraft:max_health": 4.0
+ },
+ "width": 0.7,
+ "height": 0.4,
+ "texture": "aoa3:entity/animal/fish/parapiranha",
+ "model": "aoa3:parapiranha#main"
+}

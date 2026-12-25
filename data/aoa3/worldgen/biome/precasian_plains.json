@@ -1,0 +1,80 @@
+{
+ "carvers": [],
+ "downfall": 0.4,
+ "effects": {
+  "fog_color": 13755135,
+  "foliage_color": 2196498,
+  "mood_sound": {
+   "block_search_extent": 8,
+   "offset": 2.0,
+   "sound": "minecraft:ambient.cave",
+   "tick_delay": 6000
+  },
+  "sky_color": 5870591,
+  "water_color": 5210338,
+  "water_fog_color": 329011
+ },
+ "features": [
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  [],
+  []
+ ],
+ "has_precipitation": true,
+ "spawn_costs": {},
+ "spawners": {
+  "ambient": [],
+  "axolotls": [],
+  "creature": [
+   {
+    "type": "aoa3:horndron",
+    "maxCount": 4,
+    "minCount": 2,
+    "weight": 100
+   }
+  ],
+  "misc": [],
+  "monster": [
+   {
+    "type": "aoa3:spinoledon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 50
+   },
+   {
+    "type": "aoa3:smilodon",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 80
+   },
+   {
+    "type": "aoa3:veloraptor",
+    "maxCount": 3,
+    "minCount": 2,
+    "weight": 100
+   },
+   {
+    "type": "aoa3:attercopus",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 100
+   }
+  ],
+  "underground_water_creature": [],
+  "water_ambient": [],
+  "water_creature": []
+ },
+ "temperature": 0.85,
+ "attributes": {
+  "minecraft:visual/fog_color": "#d1e2ff",
+  "minecraft:visual/sky_color": "#5993ff",
+  "minecraft:visual/water_fog_color": "#050533"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 40.0,
+  "minecraft:movement_speed": 0.25,
+  "minecraft:attack_damage": 7.0,
+  "minecraft:knockback_resistance": 0.6,
+  "minecraft:follow_range": 16.0
+ },
+ "fire_immune": true,
+ "width": 0.875,
+ "height": 1.125,
+ "texture": "aoa3:entity/mob/nether/embrake",
+ "model": "aoa3:embrake#main"
+}

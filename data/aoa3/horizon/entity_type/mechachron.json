@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 114.0,
+  "minecraft:movement_speed": 0.295,
+  "minecraft:attack_damage": 10.5,
+  "minecraft:knockback_resistance": 0.7,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 2.0,
+ "height": 1.875
+}

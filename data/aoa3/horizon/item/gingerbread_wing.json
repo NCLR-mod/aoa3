@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:apple",
+ "components": {
+  "minecraft:food": {
+   "nutrition": 2,
+   "saturation": 0.8
+  },
+  "minecraft:item_model": "aoa3:gingerbread_wing"
+ }
+}

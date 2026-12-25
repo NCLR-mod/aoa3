@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 145.0,
+  "minecraft:movement_speed": 0.31,
+  "minecraft:attack_damage": 10.5,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 40.0
+ },
+ "width": 1.5,
+ "height": 3.46875,
+ "texture": "aoa3:entity/mob/overworld/sand_giant",
+ "model": "aoa3:sand_giant#main"
+}

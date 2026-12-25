@@ -1,0 +1,7 @@
+{
+ "template": "minecraft:iron_pickaxe",
+ "components": {
+  "minecraft:item_model": "aoa3:goofy_pickaxe"
+ },
+ "max_stack_size": 1
+}

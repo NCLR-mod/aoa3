@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 45.0,
+  "minecraft:movement_speed": 0.3,
+  "minecraft:follow_range": 10.0
+ },
+ "fire_immune": true,
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/nether/flamewalker",
+ "model": "aoa3:flamewalker#main"
+}

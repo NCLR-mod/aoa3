@@ -1,0 +1,15 @@
+{
+ "template": "minecraft:iron_golem",
+ "attributes": {
+  "minecraft:max_health": 90.0,
+  "minecraft:attack_damage": 6.0,
+  "minecraft:knockback_resistance": 0.2,
+  "minecraft:follow_range": 16.0,
+  "minecraft:armor": 2.0
+ },
+ "fire_immune": true,
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/deeplands/case_construct",
+ "model": "aoa3:case_construct#main"
+}

@@ -1,0 +1,10 @@
+{
+ "default_state": {},
+ "properties": {
+  "explosion_resistance": 15.0,
+  "hardness": 10.0,
+  "occludes": false
+ },
+ "state_properties": {},
+ "template": "minecraft:stone"
+}

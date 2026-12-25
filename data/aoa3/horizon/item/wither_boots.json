@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:iron_boots",
+ "components": {
+  "minecraft:equippable": {
+   "slot": "feet",
+   "asset_id": "aoa3:wither"
+  },
+  "minecraft:max_damage": 300,
+  "minecraft:item_model": "aoa3:wither_boots"
+ },
+ "max_stack_size": 1
+}

@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:shyre_archer"
+  },
+  "minecraft:item_model": "aoa3:shyre_archer_spawn_egg"
+ }
+}

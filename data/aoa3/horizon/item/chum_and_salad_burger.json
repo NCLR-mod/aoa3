@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:apple",
+ "components": {
+  "minecraft:food": {
+   "nutrition": 12,
+   "saturation": 21.6
+  },
+  "minecraft:item_model": "aoa3:chum_and_salad_burger"
+ }
+}

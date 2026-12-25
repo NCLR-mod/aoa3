@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:iron_leggings",
+ "components": {
+  "minecraft:equippable": {
+   "slot": "legs",
+   "asset_id": "aoa3:battleborn"
+  },
+  "minecraft:max_damage": 300,
+  "minecraft:item_model": "aoa3:battleborn_leggings"
+ },
+ "max_stack_size": 1
+}

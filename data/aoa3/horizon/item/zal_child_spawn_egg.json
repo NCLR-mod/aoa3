@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:zal_child"
+  },
+  "minecraft:item_model": "aoa3:zal_child_spawn_egg"
+ }
+}

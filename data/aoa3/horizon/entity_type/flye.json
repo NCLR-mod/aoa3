@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:phantom",
+ "attributes": {
+  "minecraft:max_health": 50.0,
+  "minecraft:attack_damage": 6.0,
+  "minecraft:knockback_resistance": 0.2,
+  "minecraft:follow_range": 24.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/lelyetia/flye",
+ "model": "aoa3:flye#main"
+}

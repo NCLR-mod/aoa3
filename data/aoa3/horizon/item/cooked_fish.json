@@ -1,0 +1,10 @@
+{
+ "template": "minecraft:apple",
+ "components": {
+  "minecraft:food": {
+   "nutrition": 6,
+   "saturation": 10.2
+  },
+  "minecraft:item_model": "aoa3:cooked_fish"
+ }
+}

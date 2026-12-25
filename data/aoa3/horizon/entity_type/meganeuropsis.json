@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:phantom",
+ "attributes": {
+  "minecraft:max_health": 19.0,
+  "minecraft:movement_speed": 0.33,
+  "minecraft:attack_damage": 5.0,
+  "minecraft:follow_range": 16.0,
+  "minecraft:armor": 1.0
+ },
+ "width": 0.5,
+ "height": 0.4375,
+ "texture": "aoa3:entity/mob/precasia/meganeuropsis",
+ "model": "aoa3:meganeuropsis#main"
+}

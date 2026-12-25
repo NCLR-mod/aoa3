@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:winged_creeper"
+  },
+  "minecraft:item_model": "aoa3:winged_creeper_spawn_egg"
+ }
+}

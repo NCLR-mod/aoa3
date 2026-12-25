@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:ariel"
+  },
+  "minecraft:item_model": "aoa3:ariel_spawn_egg"
+ }
+}

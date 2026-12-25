@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:villager",
+ "attributes": {
+  "minecraft:movement_speed": 0.329,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 0.5625,
+ "height": 2.0,
+ "texture": "aoa3:entity/npc/trader/store_keeper",
+ "model": "aoa3:store_keeper#main"
+}

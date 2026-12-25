@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "aoa3:block/irostone_slab"
+    },
+    "type=double": {
+      "model": "aoa3:block/irostone"
+    },
+    "type=top": {
+      "model": "aoa3:block/irostone_slab_top"
+    }
+  }
+}

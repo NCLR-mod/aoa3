@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:void_walker"
+  },
+  "minecraft:item_model": "aoa3:void_walker_spawn_egg"
+ }
+}

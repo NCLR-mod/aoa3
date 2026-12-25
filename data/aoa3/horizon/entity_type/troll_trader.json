@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:villager",
+ "attributes": {
+  "minecraft:max_health": 30.0,
+  "minecraft:movement_speed": 0.329,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 0.5625,
+ "height": 1.8125,
+ "texture": "aoa3:entity/npc/trader/troll_trader",
+ "model": "aoa3:troll_trader#main"
+}

@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:runicorn_rider"
+  },
+  "minecraft:item_model": "aoa3:runicorn_rider_spawn_egg"
+ }
+}

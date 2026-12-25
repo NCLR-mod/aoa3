@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 135.0,
+  "minecraft:movement_speed": 0.32,
+  "minecraft:attack_damage": 9.0,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 40.0
+ },
+ "width": 1.25,
+ "height": 3.75,
+ "texture": "aoa3:entity/mob/overworld/leafy_giant",
+ "model": "aoa3:leafy_giant#main"
+}

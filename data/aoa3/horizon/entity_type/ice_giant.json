@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 150.0,
+  "minecraft:movement_speed": 0.31,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 40.0
+ },
+ "width": 1.25,
+ "height": 3.59375,
+ "texture": "aoa3:entity/mob/overworld/ice_giant",
+ "model": "aoa3:ice_giant#main"
+}

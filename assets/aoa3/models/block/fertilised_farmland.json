@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/farmland",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "top": "aoa3:block/fertilised_farmland"
+  }
+}

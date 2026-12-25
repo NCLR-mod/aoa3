@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:jumbo"
+  },
+  "minecraft:item_model": "aoa3:jumbo_spawn_egg"
+ }
+}

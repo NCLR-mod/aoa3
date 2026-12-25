@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:stone",
+ "state_properties": {},
+ "default_state": {},
+ "properties": {
+  "hardness": -1.0,
+  "light": 11,
+  "occludes": false
+ },
+ "collision_shapes": {
+  "default": []
+ },
+ "item": false
+}

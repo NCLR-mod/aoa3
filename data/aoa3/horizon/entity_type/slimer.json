@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:magma_cube",
+ "attributes": {
+  "minecraft:max_health": 120.0,
+  "minecraft:movement_speed": 0.28,
+  "minecraft:attack_damage": 11.0,
+  "minecraft:knockback_resistance": 0.7
+ },
+ "width": 1.7,
+ "height": 3.125
+}

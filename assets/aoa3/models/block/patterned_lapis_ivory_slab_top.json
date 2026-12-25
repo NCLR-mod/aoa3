@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "bottom": "aoa3:block/patterned_lapis_ivory",
+    "side": "aoa3:block/patterned_lapis_ivory",
+    "top": "aoa3:block/patterned_lapis_ivory"
+  }
+}

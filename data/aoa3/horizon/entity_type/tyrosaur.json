@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 4000.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:attack_damage": 15.0,
+  "minecraft:knockback_resistance": 0.9,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/boss/tyrosaur/tyrosaur",
+ "model": "aoa3:tyrosaur#main"
+}

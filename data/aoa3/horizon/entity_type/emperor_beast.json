@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 150.0,
+  "minecraft:movement_speed": 0.329,
+  "minecraft:attack_damage": 11.0,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 1.7,
+ "height": 6.8
+}

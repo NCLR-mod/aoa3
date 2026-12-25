@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 35.0,
+  "minecraft:movement_speed": 0.0,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 32.0
+ },
+ "width": 1.0,
+ "height": 3.0,
+ "texture": "aoa3:entity/mob/overworld/tree_spirit",
+ "model": "aoa3:tree_spirit#main"
+}

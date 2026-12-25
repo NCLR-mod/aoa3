@@ -1,0 +1,7 @@
+{
+ "template": "minecraft:iron_shovel",
+ "components": {
+  "minecraft:item_model": "aoa3:soulstone_shovel"
+ },
+ "max_stack_size": 1
+}

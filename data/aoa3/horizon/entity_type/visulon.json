@@ -1,0 +1,13 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 150.0,
+  "minecraft:attack_damage": 15.0,
+  "minecraft:knockback_resistance": 0.3,
+  "minecraft:follow_range": 24.0
+ },
+ "width": 0.9375,
+ "height": 1.0625,
+ "texture": "aoa3:entity/mob/lunalus/visulon",
+ "model": "aoa3:visulon#main"
+}

@@ -1,0 +1,16 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 150.0,
+  "minecraft:movement_speed": 0.31,
+  "minecraft:attack_damage": 11.5,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 40.0,
+  "minecraft:armor": 13.0,
+  "minecraft:armor_toughness": 12.0
+ },
+ "width": 1.3125,
+ "height": 5.0625,
+ "texture": "aoa3:entity/mob/overworld/stone_giant",
+ "model": "aoa3:stone_giant#main"
+}

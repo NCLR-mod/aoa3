@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 156.0,
+  "minecraft:follow_range": 24.0
+ },
+ "width": 0.9,
+ "height": 0.9,
+ "texture": "aoa3:entity/mob/shyrelands/omnilight",
+ "model": "aoa3:omnilight#main"
+}

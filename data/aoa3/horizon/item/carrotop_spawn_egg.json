@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:carrotop"
+  },
+  "minecraft:item_model": "aoa3:carrotop_spawn_egg"
+ }
+}

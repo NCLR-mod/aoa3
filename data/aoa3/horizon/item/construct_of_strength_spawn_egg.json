@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:construct_of_strength"
+  },
+  "minecraft:item_model": "aoa3:construct_of_strength_spawn_egg"
+ }
+}

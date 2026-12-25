@@ -1,0 +1,11 @@
+{
+ "template": "minecraft:pillager",
+ "attributes": {
+  "minecraft:max_health": 148.0,
+  "minecraft:movement_speed": 0.207,
+  "minecraft:knockback_resistance": 0.1,
+  "minecraft:follow_range": 24.0
+ },
+ "width": 0.6,
+ "height": 2.3
+}

@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:cave_creep"
+  },
+  "minecraft:item_model": "aoa3:cave_creep_spawn_egg"
+ }
+}

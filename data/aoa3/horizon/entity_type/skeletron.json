@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:skeleton",
+ "attributes": {
+  "minecraft:max_health": 1100.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:attack_damage": 70.0
+ },
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/boss/skeletron/skeletron",
+ "model": "aoa3:skeletron#main"
+}

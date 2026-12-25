@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/grass_block",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "bottom": "aoa3:block/precasian_soil",
+    "overlay": "aoa3:block/precasian_grass_side_overlay",
+    "particle": "#side",
+    "side": "aoa3:block/precasian_grass_side",
+    "top": "aoa3:block/precasian_grass_top"
+  }
+}

@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:tharafly"
+  },
+  "minecraft:item_model": "aoa3:tharafly_spawn_egg"
+ }
+}

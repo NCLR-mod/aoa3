@@ -1,0 +1,82 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_freestand",
+        "y": 180
+      },
+      "when": {
+        "type": "standing",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_freestand"
+      },
+      "when": {
+        "type": "standing",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_freestand",
+        "y": 90
+      },
+      "when": {
+        "type": "standing",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_freestand",
+        "y": 270
+      },
+      "when": {
+        "type": "standing",
+        "facing": "east"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_mounted",
+        "y": 180
+      },
+      "when": {
+        "type": "mounted",
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_mounted"
+      },
+      "when": {
+        "type": "mounted",
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_mounted",
+        "y": 90
+      },
+      "when": {
+        "type": "mounted",
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "aoa3:block/dustopian_banner_mounted",
+        "y": 270
+      },
+      "when": {
+        "type": "mounted",
+        "facing": "east"
+      }
+    }
+  ]
+}

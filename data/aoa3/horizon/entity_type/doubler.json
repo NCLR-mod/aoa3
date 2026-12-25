@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 70.0,
+  "minecraft:movement_speed": 0.2875,
+  "minecraft:attack_damage": 8.0,
+  "minecraft:knockback_resistance": 0.1,
+  "minecraft:follow_range": 16.0
+ },
+ "width": 1.75,
+ "height": 16.0,
+ "texture": "aoa3:entity/mob/deeplands/doubler",
+ "model": "aoa3:doubler#main"
+}

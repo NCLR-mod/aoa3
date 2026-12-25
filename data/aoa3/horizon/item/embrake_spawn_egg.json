@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:embrake"
+  },
+  "minecraft:item_model": "aoa3:embrake_spawn_egg"
+ }
+}

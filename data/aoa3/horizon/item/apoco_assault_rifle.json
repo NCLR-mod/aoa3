@@ -1,0 +1,6 @@
+{
+ "template": "minecraft:paper",
+ "components": {
+  "minecraft:item_model": "aoa3:apoco_assault_rifle"
+ }
+}

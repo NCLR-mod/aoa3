@@ -1,0 +1,9 @@
+{
+ "template": "minecraft:pig_spawn_egg",
+ "components": {
+  "minecraft:entity_data": {
+   "id": "aoa3:construct_of_range"
+  },
+  "minecraft:item_model": "aoa3:construct_of_range_spawn_egg"
+ }
+}

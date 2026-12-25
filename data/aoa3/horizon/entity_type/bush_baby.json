@@ -1,0 +1,12 @@
+{
+ "template": "minecraft:magma_cube",
+ "attributes": {
+  "minecraft:max_health": 10.0,
+  "minecraft:movement_speed": 0.34,
+  "minecraft:follow_range": 10.0
+ },
+ "width": 0.85,
+ "height": 0.9375,
+ "texture": "aoa3:entity/mob/overworld/bush_baby",
+ "model": "aoa3:bush_baby#main"
+}

@@ -1,0 +1,1 @@
+{"category":"misc","key":{"A":"minecraft:diamond","B":"minecraft:string","C":"aoa3:floating_stone"},"pattern":[" AB","C B"," AB"],"result":{"id":"aoa3:speed_bow"},"type":"minecraft:crafting_shaped"}

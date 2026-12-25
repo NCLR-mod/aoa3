@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:zombie",
+ "attributes": {
+  "minecraft:max_health": 46.0,
+  "minecraft:movement_speed": 0.25,
+  "minecraft:attack_damage": 8.0,
+  "minecraft:knockback_resistance": 0.3,
+  "minecraft:follow_range": 32.0
+ },
+ "width": 0.7,
+ "height": 1.375,
+ "texture": "aoa3:entity/mob/precasia/smilodon",
+ "model": "aoa3:smilodon#main"
+}

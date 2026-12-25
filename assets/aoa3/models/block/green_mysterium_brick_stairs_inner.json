@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/inner_stairs",
+  "render_type": "minecraft:solid",
+  "textures": {
+    "bottom": "aoa3:block/green_mysterium_bricks",
+    "side": "aoa3:block/green_mysterium_bricks",
+    "top": "aoa3:block/green_mysterium_bricks"
+  }
+}

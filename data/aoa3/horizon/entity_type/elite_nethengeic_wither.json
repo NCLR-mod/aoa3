@@ -1,0 +1,14 @@
+{
+ "template": "minecraft:giant",
+ "attributes": {
+  "minecraft:max_health": 950.0,
+  "minecraft:movement_speed": 0.33,
+  "minecraft:knockback_resistance": 1.0,
+  "minecraft:follow_range": 100.0
+ },
+ "fire_immune": true,
+ "width": 16.0,
+ "height": 16.0,
+ "texture": "aoa3:entity/boss/nethengeic_wither/elite_nethengeic_wither",
+ "model": "aoa3:elite_nethengeic_wither#main"
+}
