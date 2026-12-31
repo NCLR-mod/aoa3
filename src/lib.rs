@@ -6,6 +6,8 @@
 //! sky and terrain settings, realmstone-activated portals on the Carved Rune of
 //! Power, and portal travel between the Overworld and each dimension.
 mod ai;
+mod growth;
+mod growth_gen;
 mod weapons;
 mod weapons_gen;
 
@@ -348,7 +350,64 @@ impl Hooks for Mod {
     fn player_tick_post(&self, host: HostSide<'_>, event: &mut PlayerTickPostEvent) {
         if let HostSide::Server(host) = host {
             tick_portal(host, event.player);
+            growth::on_tick(host, event.player);
         }
+    }
+
+    fn living_entity_use_item_stop(
+        &self,
+        host: HostSide<'_>,
+        event: &mut LivingEntityUseItemStopEvent<'_>,
+    ) -> Flow {
+        match host {
+            HostSide::Server(host) => growth::on_use_item_stop(host, event),
+            HostSide::Client(_) => Flow::Continue,
+        }
+    }
+
+    fn entity_shoot_bow(&self, _host: &mut dyn ServerHost, event: &mut EntityShootBowEvent<'_>) {
+        growth::on_shoot_bow(event);
+    }
+
+    fn living_damage_pre(
+        &self,
+        _level: &mut dyn LevelRandomHost,
+        event: &mut LivingDamagePreEvent<'_>,
+    ) {
+        growth::on_damage_pre(event);
+    }
+
+    fn living_fall(&self, _context: &dyn LoopContext, event: &mut LivingFallEvent<'_>) -> Flow {
+        growth::on_fall(event);
+        Flow::Continue
+    }
+
+    fn living_jump(&self, _context: &dyn LoopContext, event: &mut LivingJumpEvent<'_>) {
+        growth::on_jump(event);
+    }
+
+    fn loot_drops(&self, host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_>) {
+        growth::on_loot_drops(host, event);
+    }
+
+    fn item_smelted(&self, host: &mut dyn ServerHost, event: &mut ItemSmeltedEvent<'_>) {
+        growth::on_item_smelted(host, event);
+    }
+
+    fn player_fish(&self, host: &mut dyn ServerHost, event: &mut PlayerFishEvent<'_>) -> Flow {
+        growth::on_player_fish(host, event)
+    }
+
+    fn item_fished(&self, host: &mut dyn ServerHost, event: &mut ItemFishedEvent<'_>) -> Flow {
+        growth::on_item_fished(host, event)
+    }
+
+    fn living_death(&self, host: &mut dyn ServerHost, event: &mut LivingDeathEvent<'_>) -> Flow {
+        growth::on_living_death(host, event)
+    }
+
+    fn player_logged_out(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        growth::on_logout(event);
     }
 
     fn player_changed_dimension(
@@ -364,6 +423,7 @@ impl Hooks for Mod {
     fn server_stopped(&self, _host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent) {
         ai::on_server_stopped();
         weapons::clear_shots();
+        growth::clear();
         portal_ticks().lock().unwrap_or_else(|e| e.into_inner()).clear();
         cooldowns().lock().unwrap_or_else(|e| e.into_inner()).clear();
         landing_portal().lock().unwrap_or_else(|e| e.into_inner()).clear();

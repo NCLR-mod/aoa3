@@ -193,6 +193,12 @@ fn use_weapon(
             return Some(InteractionResult::Consume);
         }
     }
+    if spec.kind == KIND_BLASTER && spec.energy > 0.0
+        && !crate::growth::consume_spirit(host, player, event.player, spec.energy)
+    {
+        let _ = player.action_bar(host, Text::literal("Not enough Spirit"));
+        return Some(InteractionResult::Consume);
+    }
     if spec.projectile.is_empty() {
         return Some(InteractionResult::Consume);
     }
