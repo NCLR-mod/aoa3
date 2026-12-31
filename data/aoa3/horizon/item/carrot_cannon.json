@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:carrot_cannon"
- }
+  "minecraft:item_model": "aoa3:carrot_cannon",
+  "minecraft:max_damage": 520,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:wither_vulcane"
- }
+  "minecraft:item_model": "aoa3:wither_vulcane",
+  "minecraft:max_damage": 75,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

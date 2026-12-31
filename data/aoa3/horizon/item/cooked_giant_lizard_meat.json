@@ -3,8 +3,14 @@
  "components": {
   "minecraft:food": {
    "nutrition": 8,
-   "saturation": 11.2
+   "saturation": 11.2,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:cooked_giant_lizard_meat"
+  "minecraft:item_model": "aoa3:cooked_giant_lizard_meat",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

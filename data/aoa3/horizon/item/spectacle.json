@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:spectacle"
- }
+  "minecraft:item_model": "aoa3:spectacle",
+  "minecraft:max_damage": 3520,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

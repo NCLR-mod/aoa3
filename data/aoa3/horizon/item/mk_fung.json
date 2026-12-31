@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:mk_fung"
- }
+  "minecraft:item_model": "aoa3:mk_fung",
+  "minecraft:max_damage": 5960,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

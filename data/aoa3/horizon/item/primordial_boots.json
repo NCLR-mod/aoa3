@@ -5,8 +5,27 @@
    "slot": "feet",
    "asset_id": "aoa3:primordial"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:primordial_boots"
+  "minecraft:max_damage": 806,
+  "minecraft:item_model": "aoa3:primordial_boots",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.boots",
+    "amount": 5,
+    "operation": "add_value",
+    "slot": "feet"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.boots",
+    "amount": 7.0,
+    "operation": "add_value",
+    "slot": "feet"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

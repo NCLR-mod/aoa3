@@ -1,7 +1,27 @@
 {
  "template": "minecraft:iron_sword",
  "components": {
-  "minecraft:item_model": "aoa3:shroomus_sword"
+  "minecraft:item_model": "aoa3:shroomus_sword",
+  "minecraft:max_damage": 2295,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:attack_damage",
+    "id": "minecraft:base_attack_damage",
+    "amount": 15.0,
+    "operation": "add_value",
+    "slot": "mainhand"
+   },
+   {
+    "type": "minecraft:attack_speed",
+    "id": "minecraft:base_attack_speed",
+    "amount": -2.4,
+    "operation": "add_value",
+    "slot": "mainhand"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 15
+  }
  },
  "max_stack_size": 1
 }

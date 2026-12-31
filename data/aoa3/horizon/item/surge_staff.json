@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:surge_staff"
- }
+  "minecraft:item_model": "aoa3:surge_staff",
+  "minecraft:max_damage": 1270,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

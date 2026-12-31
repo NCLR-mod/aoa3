@@ -1,6 +1,20 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:old_boot"
- }
+  "minecraft:item_model": "aoa3:old_boot",
+  "minecraft:max_damage": 330,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.helmet",
+    "amount": 2,
+    "operation": "add_value",
+    "slot": "head"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 1
+  }
+ },
+ "max_stack_size": 1
 }

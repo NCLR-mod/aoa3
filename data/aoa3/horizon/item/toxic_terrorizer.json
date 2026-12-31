@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:toxic_terrorizer"
- }
+  "minecraft:item_model": "aoa3:toxic_terrorizer",
+  "minecraft:max_damage": 2760,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

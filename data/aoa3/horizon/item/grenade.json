@@ -1,6 +1,10 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:grenade"
- }
+  "minecraft:item_model": "aoa3:grenade",
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 64
 }

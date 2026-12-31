@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:clowno_pulse"
- }
+  "minecraft:item_model": "aoa3:clowno_pulse",
+  "minecraft:max_damage": 845,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

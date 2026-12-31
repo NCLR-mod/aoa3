@@ -1,6 +1,27 @@
 {
- "template": "minecraft:paper",
+ "template": "minecraft:iron_sword",
  "components": {
-  "minecraft:item_model": "aoa3:bloodfury"
- }
+  "minecraft:item_model": "aoa3:bloodfury",
+  "minecraft:max_damage": 1990,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:attack_damage",
+    "id": "minecraft:base_attack_damage",
+    "amount": 12.0,
+    "operation": "add_value",
+    "slot": "mainhand"
+   },
+   {
+    "type": "minecraft:attack_speed",
+    "id": "minecraft:base_attack_speed",
+    "amount": -2.2,
+    "operation": "add_value",
+    "slot": "mainhand"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 11
+  }
+ },
+ "max_stack_size": 1
 }

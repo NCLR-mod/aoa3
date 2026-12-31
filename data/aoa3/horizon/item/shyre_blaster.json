@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:shyre_blaster"
- }
+  "minecraft:item_model": "aoa3:shyre_blaster",
+  "minecraft:max_damage": 850,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

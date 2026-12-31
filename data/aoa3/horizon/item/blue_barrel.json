@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:blue_barrel"
- }
+  "minecraft:item_model": "aoa3:blue_barrel",
+  "minecraft:max_damage": 1120,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

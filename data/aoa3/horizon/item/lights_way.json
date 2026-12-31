@@ -1,6 +1,27 @@
 {
- "template": "minecraft:paper",
+ "template": "minecraft:iron_sword",
  "components": {
-  "minecraft:item_model": "aoa3:lights_way"
- }
+  "minecraft:item_model": "aoa3:lights_way",
+  "minecraft:max_damage": 2900,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:attack_damage",
+    "id": "minecraft:base_attack_damage",
+    "amount": 7.5,
+    "operation": "add_value",
+    "slot": "mainhand"
+   },
+   {
+    "type": "minecraft:attack_speed",
+    "id": "minecraft:base_attack_speed",
+    "amount": -0.8,
+    "operation": "add_value",
+    "slot": "mainhand"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 12
+  }
+ },
+ "max_stack_size": 1
 }

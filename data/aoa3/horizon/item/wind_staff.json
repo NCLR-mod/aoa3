@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:wind_staff"
- }
+  "minecraft:item_model": "aoa3:wind_staff",
+  "minecraft:max_damage": 850,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

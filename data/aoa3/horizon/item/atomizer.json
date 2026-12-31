@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:atomizer"
- }
+  "minecraft:item_model": "aoa3:atomizer",
+  "minecraft:max_damage": 3150,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

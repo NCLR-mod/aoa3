@@ -2,5 +2,7 @@
  "template": "minecraft:paper",
  "components": {
   "minecraft:item_model": "aoa3:warped_horn"
- }
+ },
+ "max_stack_size": 1,
+ "rarity": "rare"
 }

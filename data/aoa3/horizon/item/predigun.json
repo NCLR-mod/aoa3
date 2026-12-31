@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:predigun"
- }
+  "minecraft:item_model": "aoa3:predigun",
+  "minecraft:max_damage": 6120,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

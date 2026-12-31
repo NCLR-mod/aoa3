@@ -1,6 +1,40 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:fungal_tea"
+  "minecraft:item_model": "aoa3:fungal_tea",
+  "minecraft:food": {
+   "nutrition": 0,
+   "saturation": 0.0,
+   "can_always_eat": true
+  },
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true,
+   "on_consume_effects": [
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:regeneration",
+       "duration": 75,
+       "amplifier": 4
+      }
+     ],
+     "probability": 1.0
+    },
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:resistance",
+       "duration": 60,
+       "amplifier": 0
+      }
+     ],
+     "probability": 1.0
+    }
+   ]
+  }
  }
 }

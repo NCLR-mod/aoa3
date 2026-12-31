@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:clownimator"
- }
+  "minecraft:item_model": "aoa3:clownimator",
+  "minecraft:max_damage": 545,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

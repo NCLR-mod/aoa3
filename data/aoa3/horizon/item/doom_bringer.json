@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:doom_bringer"
- }
+  "minecraft:item_model": "aoa3:doom_bringer",
+  "minecraft:max_damage": 2820,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

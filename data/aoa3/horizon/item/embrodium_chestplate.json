@@ -5,8 +5,27 @@
    "slot": "chest",
    "asset_id": "aoa3:embrodium"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:embrodium_chestplate"
+  "minecraft:max_damage": 720,
+  "minecraft:item_model": "aoa3:embrodium_chestplate",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.chestplate",
+    "amount": 8,
+    "operation": "add_value",
+    "slot": "chest"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.chestplate",
+    "amount": 3.0,
+    "operation": "add_value",
+    "slot": "chest"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

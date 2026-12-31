@@ -3,8 +3,14 @@
  "components": {
   "minecraft:food": {
    "nutrition": 2,
-   "saturation": 0.8
+   "saturation": 0.8,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:raw_charger_shank"
+  "minecraft:item_model": "aoa3:raw_charger_shank",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

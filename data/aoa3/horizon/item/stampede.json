@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:stampede"
- }
+  "minecraft:item_model": "aoa3:stampede",
+  "minecraft:max_damage": 1200,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

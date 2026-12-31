@@ -1,5 +1,5 @@
 {
- "template": "minecraft:paper",
+ "template": "minecraft:iron_sword",
  "components": {
   "minecraft:item_model": "aoa3:faunamancers_blade"
  }

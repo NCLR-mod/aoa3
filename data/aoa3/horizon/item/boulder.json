@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:boulder"
- }
+  "minecraft:item_model": "aoa3:boulder",
+  "minecraft:max_damage": 1080,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

@@ -3,8 +3,27 @@
  "components": {
   "minecraft:food": {
    "nutrition": 9,
-   "saturation": 15.299999999999999
+   "saturation": 15.3,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:chum_burger"
+  "minecraft:item_model": "aoa3:chum_burger",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true,
+   "on_consume_effects": [
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:nausea",
+       "duration": 80,
+       "amplifier": 0
+      }
+     ],
+     "probability": 1.0
+    }
+   ]
+  }
  }
 }

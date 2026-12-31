@@ -5,8 +5,27 @@
    "slot": "head",
    "asset_id": "aoa3:hydrangic"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:hydrangic_helmet"
+  "minecraft:max_damage": 594,
+  "minecraft:item_model": "aoa3:hydrangic_helmet",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.helmet",
+    "amount": 4,
+    "operation": "add_value",
+    "slot": "head"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.helmet",
+    "amount": 5.0,
+    "operation": "add_value",
+    "slot": "head"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

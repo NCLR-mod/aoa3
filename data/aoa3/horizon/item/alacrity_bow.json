@@ -1,7 +1,11 @@
 {
  "template": "minecraft:bow",
  "components": {
-  "minecraft:item_model": "aoa3:alacrity_bow"
+  "minecraft:item_model": "aoa3:alacrity_bow",
+  "minecraft:max_damage": 600,
+  "minecraft:enchantable": {
+   "value": 8
+  }
  },
  "max_stack_size": 1
 }

@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:ghast_blaster"
- }
+  "minecraft:item_model": "aoa3:ghast_blaster",
+  "minecraft:max_damage": 600,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

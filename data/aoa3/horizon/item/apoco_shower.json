@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:apoco_shower"
- }
+  "minecraft:item_model": "aoa3:apoco_shower",
+  "minecraft:max_damage": 3760,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

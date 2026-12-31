@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:meteor_staff"
- }
+  "minecraft:item_model": "aoa3:meteor_staff",
+  "minecraft:max_damage": 1190,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

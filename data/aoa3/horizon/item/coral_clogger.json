@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:coral_clogger"
- }
+  "minecraft:item_model": "aoa3:coral_clogger",
+  "minecraft:max_damage": 2000,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

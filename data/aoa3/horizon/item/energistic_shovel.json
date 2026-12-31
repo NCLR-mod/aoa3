@@ -1,7 +1,43 @@
 {
  "template": "minecraft:iron_shovel",
  "components": {
-  "minecraft:item_model": "aoa3:energistic_shovel"
+  "minecraft:item_model": "aoa3:energistic_shovel",
+  "minecraft:max_damage": 2600,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:attack_damage",
+    "id": "minecraft:base_attack_damage",
+    "amount": 7.5,
+    "operation": "add_value",
+    "slot": "mainhand"
+   },
+   {
+    "type": "minecraft:attack_speed",
+    "id": "minecraft:base_attack_speed",
+    "amount": -2.4,
+    "operation": "add_value",
+    "slot": "mainhand"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 13
+  },
+  "minecraft:tool": {
+   "rules": [
+    {
+     "blocks": "#minecraft:incorrect_for_netherite_tool",
+     "correct_for_drops": false
+    },
+    {
+     "blocks": "#minecraft:mineable/shovel",
+     "correct_for_drops": true,
+     "speed": 11.0
+    }
+   ],
+   "damage_per_block": 1,
+   "can_destroy_blocks_in_creative": false,
+   "default_mining_speed": 1.0
+  }
  },
  "max_stack_size": 1
 }

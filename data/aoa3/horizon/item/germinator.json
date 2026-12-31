@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:germinator"
- }
+  "minecraft:item_model": "aoa3:germinator",
+  "minecraft:max_damage": 4480,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

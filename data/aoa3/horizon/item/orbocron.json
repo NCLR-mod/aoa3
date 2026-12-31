@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:orbocron"
- }
+  "minecraft:item_model": "aoa3:orbocron",
+  "minecraft:max_damage": 3230,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

@@ -5,8 +5,20 @@
    "slot": "head",
    "asset_id": "aoa3:hazmat"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:hazmat_helmet"
+  "minecraft:max_damage": 330,
+  "minecraft:item_model": "aoa3:hazmat_helmet",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.helmet",
+    "amount": 2,
+    "operation": "add_value",
+    "slot": "head"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

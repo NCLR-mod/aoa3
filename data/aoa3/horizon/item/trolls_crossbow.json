@@ -1,7 +1,8 @@
 {
  "template": "minecraft:crossbow",
  "components": {
-  "minecraft:item_model": "aoa3:trolls_crossbow"
+  "minecraft:item_model": "aoa3:trolls_crossbow",
+  "minecraft:max_damage": 700
  },
  "max_stack_size": 1
 }

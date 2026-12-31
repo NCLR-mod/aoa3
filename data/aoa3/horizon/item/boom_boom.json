@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:boom_boom"
- }
+  "minecraft:item_model": "aoa3:boom_boom",
+  "minecraft:max_damage": 390,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

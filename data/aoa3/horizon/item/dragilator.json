@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:dragilator"
- }
+  "minecraft:item_model": "aoa3:dragilator",
+  "minecraft:max_damage": 4480,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

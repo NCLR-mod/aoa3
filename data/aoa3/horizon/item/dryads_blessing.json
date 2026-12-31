@@ -1,5 +1,5 @@
 {
- "template": "minecraft:paper",
+ "template": "minecraft:iron_hoe",
  "components": {
   "minecraft:item_model": "aoa3:dryads_blessing"
  }

@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:stormer"
- }
+  "minecraft:item_model": "aoa3:stormer",
+  "minecraft:max_damage": 3600,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

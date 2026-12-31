@@ -3,8 +3,14 @@
  "components": {
   "minecraft:food": {
    "nutrition": 1,
-   "saturation": 0.8
+   "saturation": 0.8,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:nature_melon_slice"
+  "minecraft:item_model": "aoa3:nature_melon_slice",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

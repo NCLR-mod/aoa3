@@ -5,8 +5,27 @@
    "slot": "chest",
    "asset_id": "aoa3:spaceking"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:spaceking_chestplate"
+  "minecraft:max_damage": 992,
+  "minecraft:item_model": "aoa3:spaceking_chestplate",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.chestplate",
+    "amount": 9,
+    "operation": "add_value",
+    "slot": "chest"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.chestplate",
+    "amount": 7.0,
+    "operation": "add_value",
+    "slot": "chest"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

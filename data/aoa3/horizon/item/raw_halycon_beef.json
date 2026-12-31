@@ -3,8 +3,38 @@
  "components": {
   "minecraft:food": {
    "nutrition": 2,
-   "saturation": 1.2
+   "saturation": 1.2,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:raw_halycon_beef"
+  "minecraft:item_model": "aoa3:raw_halycon_beef",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true,
+   "on_consume_effects": [
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:nausea",
+       "duration": 150,
+       "amplifier": 0
+      }
+     ],
+     "probability": 1.0
+    },
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:poison",
+       "duration": 40,
+       "amplifier": 0
+      }
+     ],
+     "probability": 1.0
+    }
+   ]
+  }
  }
 }

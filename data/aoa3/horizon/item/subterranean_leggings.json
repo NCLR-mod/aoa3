@@ -5,8 +5,27 @@
    "slot": "legs",
    "asset_id": "aoa3:subterranean"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:subterranean_leggings"
+  "minecraft:max_damage": 705,
+  "minecraft:item_model": "aoa3:subterranean_leggings",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.leggings",
+    "amount": 7,
+    "operation": "add_value",
+    "slot": "legs"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.leggings",
+    "amount": 3.0,
+    "operation": "add_value",
+    "slot": "legs"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

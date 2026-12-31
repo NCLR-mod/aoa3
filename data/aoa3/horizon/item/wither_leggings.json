@@ -5,8 +5,27 @@
    "slot": "legs",
    "asset_id": "aoa3:wither"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:wither_leggings"
+  "minecraft:max_damage": 795,
+  "minecraft:item_model": "aoa3:wither_leggings",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.leggings",
+    "amount": 8,
+    "operation": "add_value",
+    "slot": "legs"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.leggings",
+    "amount": 5.0,
+    "operation": "add_value",
+    "slot": "legs"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

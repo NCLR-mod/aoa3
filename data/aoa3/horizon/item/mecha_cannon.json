@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:mecha_cannon"
- }
+  "minecraft:item_model": "aoa3:mecha_cannon",
+  "minecraft:max_damage": 525,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

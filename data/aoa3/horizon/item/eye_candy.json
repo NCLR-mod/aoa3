@@ -1,6 +1,16 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:eye_candy"
+  "minecraft:item_model": "aoa3:eye_candy",
+  "minecraft:food": {
+   "nutrition": 0,
+   "saturation": 0.0,
+   "can_always_eat": true
+  },
+  "minecraft:consumable": {
+   "consume_seconds": 0.8,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:ghoul_gasser"
- }
+  "minecraft:item_model": "aoa3:ghoul_gasser",
+  "minecraft:max_damage": 3210,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:water_balloon_bomber"
- }
+  "minecraft:item_model": "aoa3:water_balloon_bomber",
+  "minecraft:max_damage": 855,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

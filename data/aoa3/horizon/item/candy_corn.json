@@ -3,8 +3,14 @@
  "components": {
   "minecraft:food": {
    "nutrition": 1,
-   "saturation": 0.44
+   "saturation": 0.44,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:candy_corn"
+  "minecraft:item_model": "aoa3:candy_corn",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

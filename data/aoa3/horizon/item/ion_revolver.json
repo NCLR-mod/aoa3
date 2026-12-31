@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:ion_revolver"
- }
+  "minecraft:item_model": "aoa3:ion_revolver",
+  "minecraft:max_damage": 3720,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

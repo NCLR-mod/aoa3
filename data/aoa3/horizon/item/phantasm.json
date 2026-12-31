@@ -1,6 +1,27 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:phantasm"
- }
+  "minecraft:item_model": "aoa3:phantasm",
+  "minecraft:max_damage": 561,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.helmet",
+    "amount": 5,
+    "operation": "add_value",
+    "slot": "head"
+   },
+   {
+    "type": "minecraft:armor_toughness",
+    "id": "aoa3:armor_toughness.helmet",
+    "amount": 5.0,
+    "operation": "add_value",
+    "slot": "head"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
+ },
+ "max_stack_size": 1
 }

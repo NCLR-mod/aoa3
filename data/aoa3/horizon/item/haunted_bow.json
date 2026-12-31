@@ -1,7 +1,11 @@
 {
  "template": "minecraft:bow",
  "components": {
-  "minecraft:item_model": "aoa3:haunted_bow"
+  "minecraft:item_model": "aoa3:haunted_bow",
+  "minecraft:max_damage": 920,
+  "minecraft:enchantable": {
+   "value": 8
+  }
  },
  "max_stack_size": 1
 }

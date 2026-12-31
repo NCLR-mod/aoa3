@@ -3,8 +3,27 @@
  "components": {
   "minecraft:food": {
    "nutrition": 0,
-   "saturation": 0.0
+   "saturation": 0.0,
+   "can_always_eat": true
   },
-  "minecraft:item_model": "aoa3:luna_globe"
+  "minecraft:item_model": "aoa3:luna_globe",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true,
+   "on_consume_effects": [
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:invisibility",
+       "duration": 120,
+       "amplifier": 0
+      }
+     ],
+     "probability": 1.0
+    }
+   ]
+  }
  }
 }

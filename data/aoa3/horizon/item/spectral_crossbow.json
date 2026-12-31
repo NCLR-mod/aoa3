@@ -1,7 +1,8 @@
 {
  "template": "minecraft:crossbow",
  "components": {
-  "minecraft:item_model": "aoa3:spectral_crossbow"
+  "minecraft:item_model": "aoa3:spectral_crossbow",
+  "minecraft:max_damage": 1030
  },
  "max_stack_size": 1
 }

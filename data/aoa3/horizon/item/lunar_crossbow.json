@@ -1,7 +1,8 @@
 {
  "template": "minecraft:crossbow",
  "components": {
-  "minecraft:item_model": "aoa3:lunar_crossbow"
+  "minecraft:item_model": "aoa3:lunar_crossbow",
+  "minecraft:max_damage": 1100
  },
  "max_stack_size": 1
 }

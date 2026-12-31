@@ -1,6 +1,10 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:slice_star"
- }
+  "minecraft:item_model": "aoa3:slice_star",
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 64
 }

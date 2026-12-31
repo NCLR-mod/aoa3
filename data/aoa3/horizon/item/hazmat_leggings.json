@@ -5,8 +5,20 @@
    "slot": "legs",
    "asset_id": "aoa3:hazmat"
   },
-  "minecraft:max_damage": 300,
-  "minecraft:item_model": "aoa3:hazmat_leggings"
+  "minecraft:max_damage": 450,
+  "minecraft:item_model": "aoa3:hazmat_leggings",
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:armor",
+    "id": "aoa3:armor.leggings",
+    "amount": 5,
+    "operation": "add_value",
+    "slot": "legs"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 10
+  }
  },
  "max_stack_size": 1
 }

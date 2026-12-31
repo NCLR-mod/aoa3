@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:sweet_tooth"
- }
+  "minecraft:item_model": "aoa3:sweet_tooth",
+  "minecraft:max_damage": 460,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

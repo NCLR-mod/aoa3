@@ -3,8 +3,14 @@
  "components": {
   "minecraft:food": {
    "nutrition": 2,
-   "saturation": 1.6
+   "saturation": 1.6,
+   "can_always_eat": true
   },
-  "minecraft:item_model": "aoa3:mystic_shrooms"
+  "minecraft:item_model": "aoa3:mystic_shrooms",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

@@ -1,6 +1,29 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:lunacrike"
+  "minecraft:item_model": "aoa3:lunacrike",
+  "minecraft:food": {
+   "nutrition": 0,
+   "saturation": 0.0,
+   "can_always_eat": true
+  },
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true,
+   "on_consume_effects": [
+    {
+     "type": "minecraft:apply_effects",
+     "effects": [
+      {
+       "id": "minecraft:jump_boost",
+       "duration": 40,
+       "amplifier": 2
+      }
+     ],
+     "probability": 1.0
+    }
+   ]
+  }
  }
 }

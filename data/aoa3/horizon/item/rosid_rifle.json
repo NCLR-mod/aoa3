@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:rosid_rifle"
- }
+  "minecraft:item_model": "aoa3:rosid_rifle",
+  "minecraft:max_damage": 405,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

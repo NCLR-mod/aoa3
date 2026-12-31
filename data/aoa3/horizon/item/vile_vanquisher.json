@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:vile_vanquisher"
- }
+  "minecraft:item_model": "aoa3:vile_vanquisher",
+  "minecraft:max_damage": 3320,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

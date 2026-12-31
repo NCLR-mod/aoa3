@@ -1,7 +1,43 @@
 {
  "template": "minecraft:iron_axe",
  "components": {
-  "minecraft:item_model": "aoa3:jade_axe"
+  "minecraft:item_model": "aoa3:jade_axe",
+  "minecraft:max_damage": 950,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:attack_damage",
+    "id": "minecraft:base_attack_damage",
+    "amount": 8.5,
+    "operation": "add_value",
+    "slot": "mainhand"
+   },
+   {
+    "type": "minecraft:attack_speed",
+    "id": "minecraft:base_attack_speed",
+    "amount": -2.4,
+    "operation": "add_value",
+    "slot": "mainhand"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 12
+  },
+  "minecraft:tool": {
+   "rules": [
+    {
+     "blocks": "#minecraft:incorrect_for_diamond_tool",
+     "correct_for_drops": false
+    },
+    {
+     "blocks": "#minecraft:mineable/axe",
+     "correct_for_drops": true,
+     "speed": 8.5
+    }
+   ],
+   "damage_per_block": 1,
+   "can_destroy_blocks_in_creative": false,
+   "default_mining_speed": 1.0
+  }
  },
  "max_stack_size": 1
 }

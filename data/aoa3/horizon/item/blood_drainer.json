@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:blood_drainer"
- }
+  "minecraft:item_model": "aoa3:blood_drainer",
+  "minecraft:max_damage": 2750,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

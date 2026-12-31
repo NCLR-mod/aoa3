@@ -3,8 +3,14 @@
  "components": {
   "minecraft:food": {
    "nutrition": 2,
-   "saturation": 1.0
+   "saturation": 1.0,
+   "can_always_eat": false
   },
-  "minecraft:item_model": "aoa3:gingerbread_cookie"
+  "minecraft:item_model": "aoa3:gingerbread_cookie",
+  "minecraft:consumable": {
+   "consume_seconds": 1.6,
+   "animation": "eat",
+   "has_consume_particles": true
+  }
  }
 }

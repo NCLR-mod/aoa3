@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:happy_haunter"
- }
+  "minecraft:item_model": "aoa3:happy_haunter",
+  "minecraft:max_damage": 6040,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

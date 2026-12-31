@@ -1,6 +1,9 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:bone_horn"
- }
+  "minecraft:item_model": "aoa3:bone_horn",
+  "minecraft:max_damage": 2
+ },
+ "max_stack_size": 1,
+ "rarity": "rare"
 }

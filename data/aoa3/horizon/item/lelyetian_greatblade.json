@@ -1,6 +1,28 @@
 {
- "template": "minecraft:paper",
+ "template": "minecraft:iron_sword",
  "components": {
-  "minecraft:item_model": "aoa3:lelyetian_greatblade"
- }
+  "minecraft:item_model": "aoa3:lelyetian_greatblade",
+  "minecraft:max_damage": 1100,
+  "minecraft:attribute_modifiers": [
+   {
+    "type": "minecraft:attack_damage",
+    "id": "minecraft:base_attack_damage",
+    "amount": 18.5,
+    "operation": "add_value",
+    "slot": "mainhand"
+   },
+   {
+    "type": "minecraft:attack_speed",
+    "id": "minecraft:base_attack_speed",
+    "amount": -3.24,
+    "operation": "add_value",
+    "slot": "mainhand"
+   }
+  ],
+  "minecraft:enchantable": {
+   "value": 13
+  }
+ },
+ "max_stack_size": 1,
+ "rarity": "common"
 }

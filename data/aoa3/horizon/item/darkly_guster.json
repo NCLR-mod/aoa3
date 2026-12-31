@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:darkly_guster"
- }
+  "minecraft:item_model": "aoa3:darkly_guster",
+  "minecraft:max_damage": 3790,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

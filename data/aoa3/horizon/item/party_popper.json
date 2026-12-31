@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:party_popper"
- }
+  "minecraft:item_model": "aoa3:party_popper",
+  "minecraft:max_damage": 2810,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }

@@ -1,6 +1,11 @@
 {
  "template": "minecraft:paper",
  "components": {
-  "minecraft:item_model": "aoa3:jack_funger"
- }
+  "minecraft:item_model": "aoa3:jack_funger",
+  "minecraft:max_damage": 860,
+  "minecraft:enchantable": {
+   "value": 8
+  }
+ },
+ "max_stack_size": 1
 }
