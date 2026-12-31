@@ -6,6 +6,8 @@
 //! sky and terrain settings, realmstone-activated portals on the Carved Rune of
 //! Power, and portal travel between the Overworld and each dimension.
 mod ai;
+mod weapons;
+mod weapons_gen;
 
 use mod_api::{self, *};
 use std::collections::HashMap;
@@ -299,6 +301,19 @@ impl Hooks for Mod {
             r.register_dimension(dim, settings);
         }
         ai::register(r);
+        weapons::register(r);
+    }
+
+    fn hears_projectile_impacts(&self, _host: &dyn Host, event: &mut HearsProjectileImpactsEvent) {
+        event.hears = true;
+    }
+
+    fn projectile_impact(
+        &self,
+        host: &mut dyn ServerHost,
+        event: &mut ProjectileImpactEvent<'_>,
+    ) -> Flow {
+        weapons::on_impact(host, event)
     }
 
     fn wasm_mob_goal(
@@ -348,6 +363,7 @@ impl Hooks for Mod {
 
     fn server_stopped(&self, _host: &mut dyn ServerHost, _event: &mut ServerStoppedEvent) {
         ai::on_server_stopped();
+        weapons::clear_shots();
         portal_ticks().lock().unwrap_or_else(|e| e.into_inner()).clear();
         cooldowns().lock().unwrap_or_else(|e| e.into_inner()).clear();
         landing_portal().lock().unwrap_or_else(|e| e.into_inner()).clear();

@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:light_spark",
+ "damage": 0.0
+}

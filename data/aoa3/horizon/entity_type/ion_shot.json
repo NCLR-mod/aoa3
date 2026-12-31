@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:ion_shot",
+ "damage": 0.0
+}

@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:yellow_guardian_shot",
+ "damage": 0.0
+}

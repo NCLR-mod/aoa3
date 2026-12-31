@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:wither_ball",
+ "damage": 0.0
+}

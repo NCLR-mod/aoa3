@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:creep_tube",
+ "damage": 0.0
+}

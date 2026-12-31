@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:sticky_fireball",
+ "damage": 0.0
+}

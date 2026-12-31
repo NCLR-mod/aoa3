@@ -1,0 +1,6 @@
+{
+ "template": "minecraft:paper",
+ "components": {
+  "minecraft:item_model": "aoa3:moon_shiner_shot"
+ }
+}

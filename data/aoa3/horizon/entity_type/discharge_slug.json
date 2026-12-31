@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:discharge_slug",
+ "damage": 0.0
+}

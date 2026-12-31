@@ -1,0 +1,6 @@
+{
+ "template": "minecraft:paper",
+ "components": {
+  "minecraft:item_model": "aoa3:terror_construct_shot"
+ }
+}

@@ -1,0 +1,798 @@
+{
+ "anemia_bomb": {
+  "item": "aoa3:anemia_bomb",
+  "new_item": true
+ },
+ "aquaball": {
+  "item": "aoa3:aquaball",
+  "new_item": true
+ },
+ "aquatic_shot": {
+  "item": "aoa3:aquatic_shot",
+  "new_item": true
+ },
+ "arcworm_shot": {
+  "item": "aoa3:arcworm_shot",
+  "new_item": true
+ },
+ "arrow": {
+  "item": "aoa3:arrow",
+  "new_item": true
+ },
+ "atomizer_bounce": {
+  "item": "aoa3:atomizer_bounce",
+  "new_item": true
+ },
+ "atomizer_shot": {
+  "item": "aoa3:atomizer_shot",
+  "new_item": true
+ },
+ "balloon_bomb": {
+  "item": "aoa3:balloon_bomb",
+  "new_item": true
+ },
+ "baron_shot": {
+  "item": "aoa3:baron_shot",
+  "new_item": true
+ },
+ "baroness_shot": {
+  "item": "aoa3:baroness_shot",
+  "new_item": true
+ },
+ "beamer_shot": {
+  "item": "aoa3:beamer_shot",
+  "new_item": true
+ },
+ "blood_drainer": {
+  "item": "aoa3:blood_drainer",
+  "new_item": false
+ },
+ "bloodball": {
+  "item": "aoa3:bloodball",
+  "new_item": true
+ },
+ "blue_bullet": {
+  "item": "aoa3:blue_bullet",
+  "new_item": true
+ },
+ "blue_guardian_shot": {
+  "item": "aoa3:blue_guardian_shot",
+  "new_item": true
+ },
+ "bomb_carrier_dynamite": {
+  "item": "aoa3:bomb_carrier_dynamite",
+  "new_item": true
+ },
+ "bone_bullet": {
+  "item": "aoa3:bone_bullet",
+  "new_item": true
+ },
+ "bone_pellet": {
+  "item": "aoa3:bone_pellet",
+  "new_item": true
+ },
+ "bozo_ball": {
+  "item": "aoa3:bozo_ball",
+  "new_item": true
+ },
+ "bubble_shot": {
+  "item": "aoa3:bubble_shot",
+  "new_item": true
+ },
+ "bullet": {
+  "item": "aoa3:bullet",
+  "new_item": true
+ },
+ "bullet_shot": {
+  "item": "aoa3:bullet_shot",
+  "new_item": true
+ },
+ "cannonball": {
+  "item": "aoa3:cannonball",
+  "new_item": false
+ },
+ "carrot_ball": {
+  "item": "aoa3:carrot_ball",
+  "new_item": true
+ },
+ "celestial_fall": {
+  "item": "aoa3:celestial_fall",
+  "new_item": true
+ },
+ "chakram": {
+  "item": "aoa3:chakram",
+  "new_item": false
+ },
+ "cherry_shot": {
+  "item": "aoa3:cherry_shot",
+  "new_item": true
+ },
+ "chilli_shot": {
+  "item": "aoa3:chilli_shot",
+  "new_item": true
+ },
+ "clown_ball": {
+  "item": "aoa3:clown_ball",
+  "new_item": true
+ },
+ "clown_shot": {
+  "item": "aoa3:clown_shot",
+  "new_item": true
+ },
+ "confetti_cluster": {
+  "item": "aoa3:confetti_cluster",
+  "new_item": false
+ },
+ "confetti_shot": {
+  "item": "aoa3:confetti_shot",
+  "new_item": true
+ },
+ "construct_shot": {
+  "item": "aoa3:construct_shot",
+  "new_item": true
+ },
+ "cotton_candor_shot": {
+  "item": "aoa3:cotton_candor_shot",
+  "new_item": true
+ },
+ "craexxeus_nuke": {
+  "item": "aoa3:craexxeus_nuke",
+  "new_item": true
+ },
+ "craexxeus_shot": {
+  "item": "aoa3:craexxeus_shot",
+  "new_item": true
+ },
+ "creep_bomb": {
+  "item": "aoa3:creep_bomb",
+  "new_item": true
+ },
+ "creep_tube": {
+  "item": "aoa3:creep_tube",
+  "new_item": true
+ },
+ "creeper_shot": {
+  "item": "aoa3:creeper_shot",
+  "new_item": true
+ },
+ "cyan_shot": {
+  "item": "aoa3:cyan_shot",
+  "new_item": true
+ },
+ "death_ray": {
+  "item": "aoa3:death_ray",
+  "new_item": false
+ },
+ "destroyer_shot": {
+  "item": "aoa3:destroyer_shot",
+  "new_item": true
+ },
+ "destruction_shot": {
+  "item": "aoa3:destruction_shot",
+  "new_item": true
+ },
+ "discharge_shot": {
+  "item": "aoa3:discharge_shot",
+  "new_item": true
+ },
+ "discharge_slug": {
+  "item": "aoa3:discharge_slug",
+  "new_item": true
+ },
+ "doom_shot": {
+  "item": "aoa3:doom_shot",
+  "new_item": true
+ },
+ "energy_shot": {
+  "item": "aoa3:energy_shot",
+  "new_item": true
+ },
+ "eradicator_shot": {
+  "item": "aoa3:eradicator_shot",
+  "new_item": true
+ },
+ "erebon_stickler_shot": {
+  "item": "aoa3:erebon_stickler_shot",
+  "new_item": true
+ },
+ "erebon_stickler_stuck": {
+  "item": "aoa3:erebon_stickler_stuck",
+  "new_item": true
+ },
+ "fire_bullet": {
+  "item": "aoa3:fire_bullet",
+  "new_item": true
+ },
+ "fireball": {
+  "item": "aoa3:fireball",
+  "new_item": true
+ },
+ "firefly_shot": {
+  "item": "aoa3:firefly_shot",
+  "new_item": true
+ },
+ "firestorm_fall": {
+  "item": "aoa3:firestorm_fall",
+  "new_item": true
+ },
+ "floro_rpg": {
+  "item": "aoa3:floro_rpg",
+  "new_item": false
+ },
+ "flower_ball": {
+  "item": "aoa3:flower_ball",
+  "new_item": true
+ },
+ "flower_shot": {
+  "item": "aoa3:flower_shot",
+  "new_item": true
+ },
+ "fragment_shot": {
+  "item": "aoa3:fragment_shot",
+  "new_item": true
+ },
+ "fungal_ball": {
+  "item": "aoa3:fungal_ball",
+  "new_item": true
+ },
+ "fungal_rock_fragment": {
+  "item": "aoa3:fungal_rock_fragment",
+  "new_item": true
+ },
+ "ghoul_ball": {
+  "item": "aoa3:ghoul_ball",
+  "new_item": true
+ },
+ "ghoul_shot": {
+  "item": "aoa3:ghoul_shot",
+  "new_item": true
+ },
+ "giga_green_ball": {
+  "item": "aoa3:giga_green_ball",
+  "new_item": true
+ },
+ "gold_shot": {
+  "item": "aoa3:gold_shot",
+  "new_item": true
+ },
+ "golden_cannonball": {
+  "item": "aoa3:golden_cannonball",
+  "new_item": true
+ },
+ "goo_ball": {
+  "item": "aoa3:goo_ball",
+  "new_item": false
+ },
+ "graw_shot": {
+  "item": "aoa3:graw_shot",
+  "new_item": true
+ },
+ "green_bullet": {
+  "item": "aoa3:green_bullet",
+  "new_item": true
+ },
+ "green_guardian_shot": {
+  "item": "aoa3:green_guardian_shot",
+  "new_item": true
+ },
+ "grenade": {
+  "item": "aoa3:grenade",
+  "new_item": false
+ },
+ "hag_shot": {
+  "item": "aoa3:hag_shot",
+  "new_item": true
+ },
+ "hardened_parapiranha": {
+  "item": "aoa3:hardened_parapiranha",
+  "new_item": false
+ },
+ "haunter_shot": {
+  "item": "aoa3:haunter_shot",
+  "new_item": true
+ },
+ "heavy_blue_cannonball": {
+  "item": "aoa3:heavy_blue_cannonball",
+  "new_item": true
+ },
+ "heavy_bone_cannonball": {
+  "item": "aoa3:heavy_bone_cannonball",
+  "new_item": true
+ },
+ "heavy_cannonball": {
+  "item": "aoa3:heavy_cannonball",
+  "new_item": true
+ },
+ "heavy_grenade": {
+  "item": "aoa3:heavy_grenade",
+  "new_item": true
+ },
+ "heavy_red_bullet": {
+  "item": "aoa3:heavy_red_bullet",
+  "new_item": true
+ },
+ "heavy_red_cannonball": {
+  "item": "aoa3:heavy_red_cannonball",
+  "new_item": true
+ },
+ "heavy_runic_guardian_shot": {
+  "item": "aoa3:heavy_runic_guardian_shot",
+  "new_item": true
+ },
+ "heavy_shadowball": {
+  "item": "aoa3:heavy_shadowball",
+  "new_item": true
+ },
+ "heavy_shower_shot": {
+  "item": "aoa3:heavy_shower_shot",
+  "new_item": true
+ },
+ "heavy_tri_discharge_shot": {
+  "item": "aoa3:heavy_tri_discharge_shot",
+  "new_item": true
+ },
+ "heavy_wither_ball": {
+  "item": "aoa3:heavy_wither_ball",
+  "new_item": true
+ },
+ "hell_bubble": {
+  "item": "aoa3:hell_bubble",
+  "new_item": true
+ },
+ "hellfire": {
+  "item": "aoa3:hellfire",
+  "new_item": false
+ },
+ "hellfire_tail": {
+  "item": "aoa3:hellfire_tail",
+  "new_item": true
+ },
+ "hive_ball": {
+  "item": "aoa3:hive_ball",
+  "new_item": true
+ },
+ "hot_shot": {
+  "item": "aoa3:hot_shot",
+  "new_item": false
+ },
+ "ice_shot": {
+  "item": "aoa3:ice_shot",
+  "new_item": true
+ },
+ "illusion_shot": {
+  "item": "aoa3:illusion_shot",
+  "new_item": true
+ },
+ "ion_shot": {
+  "item": "aoa3:ion_shot",
+  "new_item": true
+ },
+ "iro_miner_shot": {
+  "item": "aoa3:iro_miner_shot",
+  "new_item": true
+ },
+ "lelyetian_shot": {
+  "item": "aoa3:lelyetian_shot",
+  "new_item": true
+ },
+ "light_blaster_shot": {
+  "item": "aoa3:light_blaster_shot",
+  "new_item": true
+ },
+ "light_iron_shot": {
+  "item": "aoa3:light_iron_shot",
+  "new_item": true
+ },
+ "light_runic_guardian_shot": {
+  "item": "aoa3:light_runic_guardian_shot",
+  "new_item": true
+ },
+ "light_spark": {
+  "item": "aoa3:light_spark",
+  "new_item": false
+ },
+ "luna_shot": {
+  "item": "aoa3:luna_shot",
+  "new_item": true
+ },
+ "lunar_fall": {
+  "item": "aoa3:lunar_fall",
+  "new_item": true
+ },
+ "luxon_stickler_shot": {
+  "item": "aoa3:luxon_stickler_shot",
+  "new_item": true
+ },
+ "luxon_stickler_stuck": {
+  "item": "aoa3:luxon_stickler_stuck",
+  "new_item": true
+ },
+ "lyonic_shot": {
+  "item": "aoa3:lyonic_shot",
+  "new_item": true
+ },
+ "magic_ball": {
+  "item": "aoa3:magic_ball",
+  "new_item": true
+ },
+ "metal_slug": {
+  "item": "aoa3:metal_slug",
+  "new_item": false
+ },
+ "meteor_fall": {
+  "item": "aoa3:meteor_fall",
+  "new_item": true
+ },
+ "mind_blaster_shot": {
+  "item": "aoa3:mind_blaster_shot",
+  "new_item": true
+ },
+ "mini_green_ball": {
+  "item": "aoa3:mini_green_ball",
+  "new_item": true
+ },
+ "modulo_shot": {
+  "item": "aoa3:modulo_shot",
+  "new_item": true
+ },
+ "moon_destroyer_shot": {
+  "item": "aoa3:moon_destroyer_shot",
+  "new_item": true
+ },
+ "moon_maker": {
+  "item": "aoa3:moon_maker",
+  "new_item": false
+ },
+ "moon_shiner_shot": {
+  "item": "aoa3:moon_shiner_shot",
+  "new_item": true
+ },
+ "moon_shot": {
+  "item": "aoa3:moon_shot",
+  "new_item": true
+ },
+ "moonlight_fall": {
+  "item": "aoa3:moonlight_fall",
+  "new_item": true
+ },
+ "multiplying_grenade": {
+  "item": "aoa3:multiplying_grenade",
+  "new_item": true
+ },
+ "nightmare_fall": {
+  "item": "aoa3:nightmare_fall",
+  "new_item": true
+ },
+ "noxious_shot": {
+  "item": "aoa3:noxious_shot",
+  "new_item": true
+ },
+ "odious_shot": {
+  "item": "aoa3:odious_shot",
+  "new_item": true
+ },
+ "omnilight_shot": {
+  "item": "aoa3:omnilight_shot",
+  "new_item": true
+ },
+ "orange_cannonball": {
+  "item": "aoa3:orange_cannonball",
+  "new_item": true
+ },
+ "orbocron_shot": {
+  "item": "aoa3:orbocron_shot",
+  "new_item": true
+ },
+ "paralyzer_shot": {
+  "item": "aoa3:paralyzer_shot",
+  "new_item": true
+ },
+ "party_popper_shot": {
+  "item": "aoa3:party_popper_shot",
+  "new_item": true
+ },
+ "phantom_shot": {
+  "item": "aoa3:phantom_shot",
+  "new_item": true
+ },
+ "pluton_stickler_shot": {
+  "item": "aoa3:pluton_stickler_shot",
+  "new_item": true
+ },
+ "pluton_stickler_stuck": {
+  "item": "aoa3:pluton_stickler_stuck",
+  "new_item": true
+ },
+ "poison_plunger_shot": {
+  "item": "aoa3:poison_plunger_shot",
+  "new_item": true
+ },
+ "poison_shot": {
+  "item": "aoa3:poison_shot",
+  "new_item": true
+ },
+ "polymorph_shot": {
+  "item": "aoa3:polymorph_shot",
+  "new_item": true
+ },
+ "polytom_shot": {
+  "item": "aoa3:polytom_shot",
+  "new_item": true
+ },
+ "pop_shot": {
+  "item": "aoa3:pop_shot",
+  "new_item": false
+ },
+ "power_ray": {
+  "item": "aoa3:power_ray",
+  "new_item": false
+ },
+ "power_shot": {
+  "item": "aoa3:power_shot",
+  "new_item": true
+ },
+ "primordial_shot": {
+  "item": "aoa3:primordial_shot",
+  "new_item": true
+ },
+ "proton_shot": {
+  "item": "aoa3:proton_shot",
+  "new_item": true
+ },
+ "rainbow_shot": {
+  "item": "aoa3:rainbow_shot",
+  "new_item": true
+ },
+ "red_bullet": {
+  "item": "aoa3:red_bullet",
+  "new_item": true
+ },
+ "red_guardian_shot": {
+  "item": "aoa3:red_guardian_shot",
+  "new_item": true
+ },
+ "reefer_shot": {
+  "item": "aoa3:reefer_shot",
+  "new_item": true
+ },
+ "revolution_shot": {
+  "item": "aoa3:revolution_shot",
+  "new_item": true
+ },
+ "rock_fragment": {
+  "item": "aoa3:rock_fragment",
+  "new_item": true
+ },
+ "rosidian_shot": {
+  "item": "aoa3:rosidian_shot",
+  "new_item": true
+ },
+ "rpg": {
+  "item": "aoa3:rpg",
+  "new_item": false
+ },
+ "runic_bomb": {
+  "item": "aoa3:runic_bomb",
+  "new_item": false
+ },
+ "runic_guardian_shot": {
+  "item": "aoa3:runic_guardian_shot",
+  "new_item": true
+ },
+ "seaocron_shot": {
+  "item": "aoa3:seaocron_shot",
+  "new_item": true
+ },
+ "seed_dart": {
+  "item": "aoa3:seed_dart",
+  "new_item": true
+ },
+ "selyan_stickler_shot": {
+  "item": "aoa3:selyan_stickler_shot",
+  "new_item": true
+ },
+ "selyan_stickler_stuck": {
+  "item": "aoa3:selyan_stickler_stuck",
+  "new_item": true
+ },
+ "shoe_shot": {
+  "item": "aoa3:shoe_shot",
+  "new_item": true
+ },
+ "shower_shot": {
+  "item": "aoa3:shower_shot",
+  "new_item": true
+ },
+ "shroom_bullet": {
+  "item": "aoa3:shroom_bullet",
+  "new_item": true
+ },
+ "shyre_beam": {
+  "item": "aoa3:shyre_beam",
+  "new_item": true
+ },
+ "shyre_shot": {
+  "item": "aoa3:shyre_shot",
+  "new_item": true
+ },
+ "skullo_shot": {
+  "item": "aoa3:skullo_shot",
+  "new_item": true
+ },
+ "sky_shot": {
+  "item": "aoa3:sky_shot",
+  "new_item": true
+ },
+ "slice_star": {
+  "item": "aoa3:slice_star",
+  "new_item": false
+ },
+ "smile_blaster": {
+  "item": "aoa3:smile_blaster",
+  "new_item": false
+ },
+ "smiley_cannonball": {
+  "item": "aoa3:smiley_cannonball",
+  "new_item": true
+ },
+ "sniper_slug": {
+  "item": "aoa3:sniper_slug",
+  "new_item": true
+ },
+ "soul_drainer_shot": {
+  "item": "aoa3:soul_drainer_shot",
+  "new_item": true
+ },
+ "soul_spark": {
+  "item": "aoa3:soul_spark",
+  "new_item": false
+ },
+ "soul_storm_shot": {
+  "item": "aoa3:soul_storm_shot",
+  "new_item": true
+ },
+ "spectral_shot": {
+  "item": "aoa3:spectral_shot",
+  "new_item": true
+ },
+ "spiritual_shot": {
+  "item": "aoa3:spiritual_shot",
+  "new_item": true
+ },
+ "sticky_cool_bomb": {
+  "item": "aoa3:sticky_cool_bomb",
+  "new_item": true
+ },
+ "sticky_fireball": {
+  "item": "aoa3:sticky_fireball",
+  "new_item": true
+ },
+ "sticky_red_bomb": {
+  "item": "aoa3:sticky_red_bomb",
+  "new_item": true
+ },
+ "stone_giant_rock": {
+  "item": "aoa3:stone_giant_rock",
+  "new_item": true
+ },
+ "sun_shot": {
+  "item": "aoa3:sun_shot",
+  "new_item": true
+ },
+ "sunset_bullet": {
+  "item": "aoa3:sunset_bullet",
+  "new_item": true
+ },
+ "super_green_ball": {
+  "item": "aoa3:super_green_ball",
+  "new_item": true
+ },
+ "swarm_shot": {
+  "item": "aoa3:swarm_shot",
+  "new_item": true
+ },
+ "tangle_fall": {
+  "item": "aoa3:tangle_fall",
+  "new_item": true
+ },
+ "terror_construct_shot": {
+  "item": "aoa3:terror_construct_shot",
+  "new_item": true
+ },
+ "tidal_wave": {
+  "item": "aoa3:tidal_wave",
+  "new_item": true
+ },
+ "toxic_bullet": {
+  "item": "aoa3:toxic_bullet",
+  "new_item": true
+ },
+ "toxic_shot": {
+  "item": "aoa3:toxic_shot",
+  "new_item": true
+ },
+ "tree_spirit_sprite": {
+  "item": "aoa3:tree_spirit_sprite",
+  "new_item": true
+ },
+ "tri_discharge_shot": {
+  "item": "aoa3:tri_discharge_shot",
+  "new_item": true
+ },
+ "ultimatum_shot": {
+  "item": "aoa3:ultimatum_shot",
+  "new_item": true
+ },
+ "ultra_green_ball": {
+  "item": "aoa3:ultra_green_ball",
+  "new_item": true
+ },
+ "valkyrie_shot": {
+  "item": "aoa3:valkyrie_shot",
+  "new_item": true
+ },
+ "vine_wizard_shot": {
+  "item": "aoa3:vine_wizard_shot",
+  "new_item": true
+ },
+ "volatile_cannonball": {
+  "item": "aoa3:volatile_cannonball",
+  "new_item": true
+ },
+ "vortex_blast": {
+  "item": "aoa3:vortex_blast",
+  "new_item": true
+ },
+ "vox_cannon": {
+  "item": "aoa3:vox_cannon",
+  "new_item": false
+ },
+ "vulkram": {
+  "item": "aoa3:vulkram",
+  "new_item": false
+ },
+ "wart_dart": {
+  "item": "aoa3:wart_dart",
+  "new_item": true
+ },
+ "water_balloon_bomb": {
+  "item": "aoa3:water_balloon_bomb",
+  "new_item": true
+ },
+ "water_shot": {
+  "item": "aoa3:water_shot",
+  "new_item": true
+ },
+ "weighted_shower_shot": {
+  "item": "aoa3:weighted_shower_shot",
+  "new_item": true
+ },
+ "white_ball": {
+  "item": "aoa3:white_ball",
+  "new_item": true
+ },
+ "winder_shot": {
+  "item": "aoa3:winder_shot",
+  "new_item": true
+ },
+ "wither_ball": {
+  "item": "aoa3:wither_ball",
+  "new_item": true
+ },
+ "wither_shot": {
+  "item": "aoa3:wither_shot",
+  "new_item": true
+ },
+ "wrath_shot": {
+  "item": "aoa3:wrath_shot",
+  "new_item": true
+ },
+ "yellow_bullet": {
+  "item": "aoa3:yellow_bullet",
+  "new_item": true
+ },
+ "yellow_guardian_shot": {
+  "item": "aoa3:yellow_guardian_shot",
+  "new_item": true
+ }
+}

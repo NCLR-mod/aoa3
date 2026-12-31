@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:blood_drainer",
+ "damage": 0.0
+}

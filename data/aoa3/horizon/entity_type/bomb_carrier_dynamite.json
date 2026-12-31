@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:bomb_carrier_dynamite",
+ "damage": 0.0
+}

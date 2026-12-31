@@ -1,0 +1,5 @@
+{
+ "template": "minecraft:snowball",
+ "item": "aoa3:balloon_bomb",
+ "damage": 0.0
+}
