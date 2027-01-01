@@ -56,6 +56,7 @@ pub struct Growth {
     pub last_x: f64,
     pub last_z: f64,
     pub tick_n: u64,
+    pub last_hp: f32,
     pub dirty: bool,
 }
 
@@ -78,6 +79,7 @@ impl Default for Growth {
             last_x: 0.0,
             last_z: 0.0,
             tick_n: 0,
+            last_hp: 20.0,
             dirty: false,
         }
     }
@@ -105,6 +107,43 @@ fn arrows() -> &'static Mutex<HashMap<u32, (f32, f32)>> {
     static S: OnceLock<Mutex<HashMap<u32, (f32, f32)>>> = OnceLock::new();
     S.get_or_init(Default::default)
 }
+/// Damage each player has dealt to a still-living victim: (player uuid, victim entity id) -> damage.
+fn dealt() -> &'static Mutex<HashMap<(u128, u32), f32>> {
+    static S: OnceLock<Mutex<HashMap<(u128, u32), f32>>> = OnceLock::new();
+    S.get_or_init(Default::default)
+}
+
+fn double_drops(drops: &mut Vec<ItemStack>) {
+    let mut extras = Vec::new();
+    for stack in drops.iter_mut() {
+        let c = stack.count();
+        if c == 0 {
+            continue;
+        }
+        if c <= 32 {
+            stack.set_count(c * 2);
+        } else {
+            extras.push(stack.clone());
+        }
+    }
+    drops.extend(extras);
+}
+
+/// Does the ability's filter text (`item:x` / `tag:y`) match item id `id`?
+fn in_filter(text: &str, id: &str) -> bool {
+    if text.is_empty() {
+        return true;
+    }
+    if let Some(rest) = text.strip_prefix("item:") {
+        return rest == id;
+    }
+    if let Some(rest) = text.strip_prefix("tag:") {
+        let short = id.rsplit(':').next().unwrap_or(id);
+        let tail = rest.rsplit('/').next().unwrap_or(rest);
+        return short == tail || short.ends_with(&format!("_{tail}")) || short.contains(tail);
+    }
+    true
+}
 
 static RNG: AtomicU64 = AtomicU64::new(0x9E3779B97F4A7C15);
 
@@ -123,6 +162,7 @@ pub fn clear() {
     uuid_to_eid().lock().unwrap_or_else(|e| e.into_inner()).clear();
     pending_bow().lock().unwrap_or_else(|e| e.into_inner()).clear();
     arrows().lock().unwrap_or_else(|e| e.into_inner()).clear();
+    dealt().lock().unwrap_or_else(|e| e.into_inner()).clear();
 }
 
 // ---------------------------------------------------------------- formulas
@@ -435,6 +475,7 @@ pub fn on_tick(host: &mut dyn ServerHost, player: PlayerRef) {
     if g.spirit < SPIRIT_MAX {
         let scale = if let Some(living) = host.living(entity) {
             let hp = living.health(host).unwrap_or(20.0);
+            g.last_hp = hp;
             let mx = living.max_health(host).unwrap_or(20.0).max(1.0);
             let frac = (hp / mx).clamp(0.0, 1.0);
             1.0 + (1.0 - frac) * (SPIRIT_HEALTH_SCALE - 1.0)
@@ -680,8 +721,17 @@ pub fn on_damage_pre(event: &mut LivingDamagePreEvent<'_>) {
                     g.rage = (g.rage + taken).min(RAGE_MAX);
                     g.e_delay = (g.e_delay + ENERGY_HIT_DELAY).min(1200);
                     g.dirty = true;
-                    put(uuid, g);
                 }
+                // one_shot_damage_limiter: a hit that would kill leaves 1 health.
+                if let Some((_, a, _)) = unlocked(&g, "one_shot_damage_limiter").first().copied() {
+                    let post = container.new_damage();
+                    let hp = g.last_hp;
+                    if hp > a.f2 && post >= hp - 1.0 && post > 0.0 {
+                        let target = (hp - 1.0).max(0.0);
+                        let _ = container.scale_original(target / post);
+                    }
+                }
+                put(uuid, g);
             }
         }
     }
@@ -695,10 +745,18 @@ pub fn on_damage_pre(event: &mut LivingDamagePreEvent<'_>) {
             .copied()
         {
             if let Some(mut g) = peek(uuid) {
-                let dealt = container.new_damage().max(0.0);
-                if dealt > 0.0 && g.spirit < SPIRIT_MAX {
-                    g.spirit = (g.spirit + SPIRIT_PER_DAMAGE * dealt).min(SPIRIT_MAX);
-                    g.dirty = true;
+                let dmg = container.new_damage().max(0.0);
+                if dmg > 0.0 {
+                    if g.spirit < SPIRIT_MAX {
+                        g.spirit = (g.spirit + SPIRIT_PER_DAMAGE * dmg).min(SPIRIT_MAX);
+                        g.dirty = true;
+                    }
+                    let mut map = dealt().lock().unwrap_or_else(|e| e.into_inner());
+                    if map.len() > 2048 {
+                        map.clear();
+                    }
+                    let entry = map.entry((uuid, event.entity.max(0) as u32)).or_insert(0.0);
+                    *entry = (*entry + dmg).min(4096.0);
                     put(uuid, g);
                 }
             }
@@ -727,6 +785,12 @@ pub fn on_item_smelted(host: &mut dyn ServerHost, event: &mut ItemSmeltedEvent<'
         xp *= 2.5;
     }
     add_xp(&mut g, SK_EXTRACTION, xp);
+    for (_, _, v) in unlocked(&g, "bonus_smelt_result") {
+        if next_rand() < v {
+            let _ = player.give_stack(host, stack.clone());
+            break;
+        }
+    }
     commit(host, player, event.player, g);
 }
 
@@ -746,19 +810,7 @@ pub fn on_loot_drops(host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_>) 
         if kind != "minecraft:player" {
             if let Some((_, _, chance)) = unlocked(&g, "double_drops_chance").first().copied() {
                 if next_rand() < chance {
-                    let mut extras = Vec::new();
-                    for stack in event.drops.iter_mut() {
-                        let c = stack.count();
-                        if c == 0 {
-                            continue;
-                        }
-                        if c <= 32 {
-                            stack.set_count(c * 2);
-                        } else {
-                            extras.push(stack.clone());
-                        }
-                    }
-                    event.drops.extend(extras);
+                    double_drops(event.drops);
                 }
             }
         }
@@ -809,6 +861,13 @@ pub fn on_loot_drops(host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_>) 
                 xp *= 1.5;
             }
             add_xp(&mut g, SK_EXTRACTION, xp);
+            let mut bonus = 0.0f32;
+            for (_, _, v) in unlocked(&g, "bonus_mining_result") {
+                bonus = bonus.max(v);
+            }
+            if bonus > 0.0 && next_rand() < bonus {
+                double_drops(event.drops);
+            }
         }
     }
     commit(host, player, uuid, g);
@@ -821,8 +880,88 @@ pub fn on_item_fished(host: &mut dyn ServerHost, event: &mut ItemFishedEvent<'_>
     };
     let mut g = fetch(host, player, event.player);
     let lv = g.skills[SK_HAULING].level;
-    add_xp(&mut g, SK_HAULING, time_xp(lv, 200.0));
+    let mut mult = 1.0f32;
+    for (_, _, v) in unlocked(&g, "fishing_xp_boost") {
+        mult += v;
+    }
+    add_xp(&mut g, SK_HAULING, time_xp(lv, 200.0) * mult);
     commit(host, player, event.player, g);
+    Flow::Continue
+}
+
+/// `item_crafted`: Creation xp and the `bonus_crafting_output` ability.
+pub fn on_item_crafted(host: &mut dyn ServerHost, event: &mut ItemCraftedEvent<'_>) {
+    let Some(player) = host.player(event.player) else {
+        return;
+    };
+    let mut g = fetch(host, player, event.player);
+    let id = item_id(host, event.stack);
+    let lv = g.skills[SK_CREATION].level;
+    add_xp(&mut g, SK_CREATION, time_xp(lv, 60.0));
+    for (_, a, v) in unlocked(&g, "bonus_crafting_output") {
+        if in_filter(a.text, &id) && next_rand() < v {
+            let _ = player.give_stack(host, event.stack.clone());
+            break;
+        }
+    }
+    commit(host, player, event.player, g);
+}
+
+/// `player_brewed_potion`: Alchemy xp.
+pub fn on_brewed_potion(host: &mut dyn ServerHost, event: &mut PlayerBrewedPotionEvent<'_>) {
+    let Some(player) = host.player(event.player) else {
+        return;
+    };
+    let mut g = fetch(host, player, event.player);
+    let lv = g.skills[SK_ALCHEMY].level;
+    add_xp(&mut g, SK_ALCHEMY, time_xp(lv, 100.0));
+    commit(host, player, event.player, g);
+}
+
+/// `player_enchant_item`: Artifice xp.
+pub fn on_enchant_item(host: &mut dyn ServerHost, event: &mut PlayerEnchantItemEvent<'_>) {
+    let Some(player) = host.player(event.player) else {
+        return;
+    };
+    let mut g = fetch(host, player, event.player);
+    let lv = g.skills[SK_ARTIFICE].level;
+    add_xp(&mut g, SK_ARTIFICE, time_xp(lv, 80.0));
+    commit(host, player, event.player, g);
+}
+
+/// `player_break_speed`: `hard_block_speed_increase` speeds up hard blocks.
+pub fn on_break_speed(host: &mut dyn ServerHost, event: &mut PlayerBreakSpeedEvent) -> Flow {
+    let Some(uuid) = eid_to_uuid()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .get(&(event.player as i32))
+        .copied()
+    else {
+        return Flow::Continue;
+    };
+    let Some(g) = peek(uuid) else {
+        return Flow::Continue;
+    };
+    let mut boost = 0.0f32;
+    for (_, _, v) in unlocked(&g, "hard_block_speed_increase") {
+        boost += v;
+    }
+    if boost <= 0.0 {
+        return Flow::Continue;
+    }
+    if let Some(st) = host.block_state_from_id(event.state) {
+        let id = host.block_state_string(st).unwrap_or_default();
+        let short = id.split('[').next().unwrap_or("");
+        if short.contains("stone")
+            || short.contains("ore")
+            || short.contains("deepslate")
+            || short.contains("obsidian")
+            || short.contains("netherrack")
+            || short.contains("terracotta")
+        {
+            event.new_speed = event.original_speed * (1.0 + boost);
+        }
+    }
     Flow::Continue
 }
 
@@ -861,8 +1000,13 @@ pub fn on_living_death(host: &mut dyn ServerHost, event: &mut LivingDeathEvent<'
         .living(target)
         .and_then(|l| l.max_health(host))
         .unwrap_or(20.0);
-    let dealt = 5.0f32.min(max_hp * 1.5);
-    let ticks = (dealt.min(max_hp * 1.5) / 16.0 * 20.0).max(1.0);
+    let tracked = dealt()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .remove(&(uuid, event.entity))
+        .unwrap_or(5.0);
+    let dealt = tracked.min(max_hp * 1.5).max(1.0);
+    let ticks = (dealt / 16.0 * 20.0).max(1.0);
     let lv = g.skills[SK_INNERVATION].level;
     let mut xp = time_xp(lv, ticks);
     if event.kind == "minecraft:player" {

@@ -410,6 +410,25 @@ impl Hooks for Mod {
         growth::on_logout(event);
     }
 
+    fn item_crafted(&self, host: &mut dyn ServerHost, event: &mut ItemCraftedEvent<'_>) {
+        growth::on_item_crafted(host, event);
+    }
+
+    fn player_brewed_potion(&self, host: &mut dyn ServerHost, event: &mut PlayerBrewedPotionEvent<'_>) {
+        growth::on_brewed_potion(host, event);
+    }
+
+    fn player_enchant_item(&self, host: &mut dyn ServerHost, event: &mut PlayerEnchantItemEvent<'_>) {
+        growth::on_enchant_item(host, event);
+    }
+
+    fn player_break_speed(&self, host: HostSide<'_>, event: &mut PlayerBreakSpeedEvent) -> Flow {
+        match host {
+            HostSide::Server(host) => growth::on_break_speed(host, event),
+            HostSide::Client(_) => Flow::Continue,
+        }
+    }
+
     fn player_changed_dimension(
         &self,
         host: &mut dyn ServerHost,
