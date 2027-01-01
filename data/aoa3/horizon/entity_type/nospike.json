@@ -8,5 +8,7 @@
   "minecraft:follow_range": 16.0
  },
  "width": 1.0,
- "height": 1.25
+ "height": 1.25,
+ "model": "aoa3:nospike#main",
+ "texture": "aoa3:entity/mob/barathos/nospike"
 }

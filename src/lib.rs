@@ -8,6 +8,8 @@
 mod ai;
 mod growth;
 mod growth_gen;
+mod trades;
+mod trades_gen;
 mod weapons;
 mod weapons_gen;
 
@@ -420,6 +422,13 @@ impl Hooks for Mod {
 
     fn player_enchant_item(&self, host: &mut dyn ServerHost, event: &mut PlayerEnchantItemEvent<'_>) {
         growth::on_enchant_item(host, event);
+    }
+
+    fn entity_interact(&self, host: HostSide<'_>, event: &mut EntityInteractEvent<'_>) -> Option<InteractionResult> {
+        if let HostSide::Server(host) = host {
+            trades::on_interact(host, event.entity, event.kind);
+        }
+        None
     }
 
     fn player_break_speed(&self, host: HostSide<'_>, event: &mut PlayerBreakSpeedEvent) -> Flow {

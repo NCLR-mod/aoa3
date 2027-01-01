@@ -8,5 +8,7 @@
   "minecraft:armor": 6.0
  },
  "width": 3.8,
- "height": 3.0
+ "height": 3.0,
+ "model": "aoa3:arkback#main",
+ "texture": "aoa3:entity/mob/barathos/arkback"
 }

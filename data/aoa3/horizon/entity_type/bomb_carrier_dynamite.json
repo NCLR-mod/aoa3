@@ -1,5 +1,7 @@
 {
  "template": "minecraft:snowball",
  "item": "aoa3:bomb_carrier_dynamite",
- "damage": 0.0
+ "damage": 0.0,
+ "model": "aoa3:bomb_carrier_dynamite#main",
+ "texture": "aoa3:entity/projectile/mob/bomb_carrier_dynamite"
 }

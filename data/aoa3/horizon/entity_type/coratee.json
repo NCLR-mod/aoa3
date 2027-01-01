@@ -6,5 +6,7 @@
   "minecraft:knockback_resistance": 0.8
  },
  "width": 1.0,
- "height": 1.0
+ "height": 1.0,
+ "model": "aoa3:coratee#main",
+ "texture": "aoa3:entity/animal/lborean/coratee_default"
 }

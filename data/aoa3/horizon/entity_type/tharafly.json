@@ -6,5 +6,7 @@
   "minecraft:follow_range": 24.0
  },
  "width": 0.75,
- "height": 1.0
+ "height": 1.0,
+ "model": "aoa3:tharafly#main",
+ "texture": "aoa3:entity/mob/barathos/tharafly"
 }

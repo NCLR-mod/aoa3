@@ -8,5 +8,7 @@
   "minecraft:follow_range": 16.0
  },
  "width": 1.7,
- "height": 6.8
+ "height": 6.8,
+ "model": "aoa3:emperor_beast#main",
+ "texture": "aoa3:entity/mob/barathos/emperor_beast"
 }

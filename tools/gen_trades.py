@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Extract NPC trade lists from the AoA 1.20.1 Java sources -> src/trades_gen.rs."""
+import glob
+import json
+import os
+import re
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.expanduser('~/111/aoa-1.20.1/Advent-Of-Ascension-1.20/source')
+REG = os.path.join(SRC, 'common/registration')
+NPC = os.path.join(SRC, 'content/entity/npc')
+
+
+def const_map(path):
+    out = {}
+    for m in re.finditer(r'(\w+)\s*=\s*(?:register\w*|[A-Z_]+_REGISTRY\.register\w*)\s*\(\s*"([a-z0-9_]+)"', open(path).read()):
+        out[m.group(1)] = 'aoa3:' + m.group(2)
+    return out
+
+
+def build_maps():
+    maps = {}
+    for name in ('item/AoAItems.java', 'item/AoAWeapons.java', 'item/AoATools.java', 'item/AoAArmour.java',
+                 'block/AoABlocks.java'):
+        p = os.path.join(REG, name)
+        if os.path.exists(p):
+            maps[os.path.basename(p)[:-5]] = const_map(p)
+    return maps
+
+
+def balanced(s, i, open_ch='(', close_ch=')'):
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == open_ch:
+            depth += 1
+        elif s[j] == close_ch:
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j], j + 1
+    return s[i + 1:], len(s)
+
+
+def split_args(s):
+    out, depth, cur = [], 0, ''
+    for ch in s:
+        if ch in '([{':
+            depth += 1
+        elif ch in ')]}':
+            depth -= 1
+        if ch == ',' and depth == 0:
+            out.append(cur.strip())
+            cur = ''
+        else:
+            cur += ch
+    if cur.strip():
+        out.append(cur.strip())
+    return out
+
+
+def resolve(ref, maps):
+    ref = ref.strip()
+    m = re.match(r'^(?:[\w.]+\.)?(AoAItems|AoAWeapons|AoATools|AoAArmour|AoABlocks)\.(\w+)$', ref)
+    if m:
+        return maps.get(m.group(1), {}).get(m.group(2))
+    m = re.match(r'^Items\.(\w+)$', ref)
+    if m:
+        return 'minecraft:' + m.group(1).lower()
+    m = re.match(r'^Blocks\.(\w+)$', ref)
+    if m:
+        return 'minecraft:' + m.group(1).lower()
+    return None
+
+
+def parse_ref_arg(arg, maps):
+    """`AoAItems.X, 5` or `AoAItems.X` -> (id, count)"""
+    parts = split_args(arg)
+    if not parts:
+        return None
+    item = resolve(parts[0], maps)
+    if not item:
+        return None
+    n = 1
+    if len(parts) > 1:
+        try:
+            n = int(parts[1])
+        except ValueError:
+            return None
+    return item, n
+
+
+def parse_trade(expr, maps):
+    m = re.match(r'^BuildableTrade\.forItem\(', expr.strip())
+    if not m:
+        return None
+    inner, end = balanced(expr, m.end() - 1)
+    give = parse_ref_arg(inner, maps)
+    if not give:
+        return None
+    rest = expr[end:]
+    t = {'give': give[0], 'give_n': give[1], 'costs': [], 'stock': 5, 'xp': 1}
+    for cm in re.finditer(r'\.(itemCost|xp|stock)\(', rest):
+        inner, _ = balanced(rest, cm.end() - 1)
+        if cm.group(1) == 'itemCost':
+            c = parse_ref_arg(inner, maps)
+            if not c:
+                return None
+            t['costs'].append(c)
+        elif cm.group(1) == 'xp':
+            try:
+                t['xp'] = int(inner)
+            except ValueError:
+                pass
+        else:
+            try:
+                t['stock'] = int(inner)
+            except ValueError:
+                pass
+    if not t['costs'] or len(t['costs']) > 2:
+        return None
+    return t
+
+
+def parse_file(path, maps):
+    text = open(path, encoding='utf-8').read()
+    cm = re.search(r'class (\w+)', text)
+    if not cm:
+        return []
+    cls = cm.group(1)
+    out = []
+    for bm in re.finditer(r'new TradeListBuilder\(\)', text):
+        body_end = text.find('.build()', bm.end())
+        if body_end < 0:
+            continue
+        body = text[bm.end():body_end]
+        for tm in re.finditer(r'\.trades\(', body):
+            inner, _ = balanced(body, tm.end() - 1)
+            args = split_args(inner)
+            if not args:
+                continue
+            try:
+                level = int(args[0])
+            except ValueError:
+                continue
+            for a in args[1:]:
+                tr = parse_trade(a, maps)
+                if tr:
+                    tr['level'] = level
+                    tr['class'] = cls
+                    out.append(tr)
+    return out
+
+
+def main():
+    maps = build_maps()
+    ent = json.load(open(os.path.join(ROOT, 'gen/entities.json')))['entities']
+    cls2id = {v['class']: k for k, v in ent.items() if v.get('kind') == 'npc'}
+    trades = []
+    skipped = 0
+    for p in sorted(glob.glob(os.path.join(NPC, '**/*.java'), recursive=True)):
+        ts = parse_file(p, maps)
+        raw = open(p).read().count('BuildableTrade.')
+        skipped += max(0, raw - len(ts))
+        for t in ts:
+            npc = cls2id.get(t['class'])
+            if not npc:
+                continue
+            trades.append((npc, t))
+    print('trades', len(trades), 'skipped', skipped, 'npcs', len({n for n, _ in trades}))
+    lines = ['// Generated by tools/gen_trades.py from the AoA 1.20.1 NPC sources. Do not edit.',
+             '',
+             'pub struct TradeDef {',
+             "    pub npc: &'static str,",
+             '    pub level: u8,',
+             "    pub give: &'static str,",
+             '    pub give_n: i32,',
+             "    pub cost1: &'static str,",
+             '    pub cost1_n: i32,',
+             "    pub cost2: &'static str,",
+             '    pub cost2_n: i32,',
+             '    pub stock: i32,',
+             '    pub xp: i32,',
+             '}',
+             '',
+             'pub static TRADES: &[TradeDef] = &[']
+    for npc, t in trades:
+        c1 = t['costs'][0]
+        c2 = t['costs'][1] if len(t['costs']) > 1 else ('', 0)
+        lines.append('    TradeDef { npc: "%s", level: %d, give: "%s", give_n: %d, cost1: "%s", cost1_n: %d, cost2: "%s", cost2_n: %d, stock: %d, xp: %d },'
+                     % (npc, t['level'], t['give'], t['give_n'], c1[0], c1[1], c2[0], c2[1], t['stock'], t['xp']))
+    lines.append('];')
+    open(os.path.join(ROOT, 'src/trades_gen.rs'), 'w').write('\n'.join(lines) + '\n')
+    from collections import Counter
+    print(Counter(n for n, _ in trades).most_common(40))
+
+
+if __name__ == '__main__':
+    main()

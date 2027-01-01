@@ -8,5 +8,7 @@
   "minecraft:follow_range": 32.0
  },
  "width": 0.55,
- "height": 1.3125
+ "height": 1.3125,
+ "model": "aoa3:veloraptor#main",
+ "texture": "aoa3:entity/mob/precasia/veloraptor_brown"
 }

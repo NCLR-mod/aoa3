@@ -1,5 +1,7 @@
 {
  "template": "minecraft:snowball",
  "item": "aoa3:stone_giant_rock",
- "damage": 0.0
+ "damage": 0.0,
+ "model": "aoa3:stone_giant_rock#main",
+ "texture": "aoa3:entity/projectile/mob/stone_giant_rock"
 }
