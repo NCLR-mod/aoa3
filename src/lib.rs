@@ -388,6 +388,10 @@ impl Hooks for Mod {
         growth::on_jump(event);
     }
 
+    fn living_jump_power(&self, _context: &dyn LoopContext, event: &mut LivingJumpPowerEvent<'_>) {
+        growth::on_jump_power(event);
+    }
+
     fn loot_drops(&self, host: &mut dyn ServerHost, event: &mut LootDropsEvent<'_>) {
         growth::on_loot_drops(host, event);
     }

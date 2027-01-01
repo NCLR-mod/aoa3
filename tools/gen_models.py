@@ -9,6 +9,7 @@ data/aoa3/horizon/entity_type.
 import glob
 import json
 import math
+import re
 import os
 import sys
 import zipfile
@@ -211,6 +212,102 @@ def check():
     print('ok', ok, 'bad', bad)
 
 
+SRC = os.path.expanduser('~/111/aoa-1.20.1/Advent-Of-Ascension-1.20/source')
+
+
+def humanoid_geo():
+    """Vanilla 64x64 humanoid mesh (Blockbench bedrock convention, y up from feet)."""
+    return {'minecraft:geometry': [{'description': {'texture_width': 64, 'texture_height': 64}, 'bones': [
+        {'name': 'head', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-4, 24, -4], 'size': [8, 8, 8], 'uv': [0, 0]}]},
+        {'name': 'body', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-4, 12, -2], 'size': [8, 12, 4], 'uv': [16, 16]}]},
+        {'name': 'right_arm', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-8, 12, -2], 'size': [4, 12, 4], 'uv': [40, 16]}]},
+        {'name': 'left_arm', 'pivot': [0, 0, 0], 'cubes': [{'origin': [4, 12, -2], 'size': [4, 12, 4], 'uv': [32, 48]}]},
+        {'name': 'right_leg', 'pivot': [0, 0, 0], 'cubes': [{'origin': [-2, 0, -2], 'size': [4, 12, 4], 'uv': [0, 16]}]},
+        {'name': 'left_leg', 'pivot': [0, 0, 0], 'cubes': [{'origin': [2, 0, -2], 'size': [4, 12, 4], 'uv': [16, 48]}]},
+    ]}]}
+
+
+def squid_geo():
+    bones = [{'name': 'body', 'pivot': [0, 16, 0], 'cubes': [{'origin': [-6, 8, -6], 'size': [12, 16, 12], 'uv': [0, 0]}]}]
+    for i in range(8):
+        a = i * math.pi / 4
+        bones.append({'name': 'tentacle%d' % i, 'pivot': [math.cos(a) * 5, 9, math.sin(a) * 5],
+                      'rotation': [0, -i * 45, 0],
+                      'cubes': [{'origin': [math.cos(a) * 5 - 1, -9, math.sin(a) * 5 - 1], 'size': [2, 18, 2], 'uv': [48, 0]}]})
+    return {'minecraft:geometry': [{'description': {'texture_width': 64, 'texture_height': 32}, 'bones': bones}]}
+
+
+def write_model(name, geo_dict, texture):
+    baked, _, _ = bake(geo_dict)
+    key = 'aoa3:%s#main' % name
+    json.dump({key: {'pose': [0.0] * 6 + [1.0] * 3, 'polygons': [], 'normals': [], 'children': baked}},
+              open(os.path.join(MODELS, name + '.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    ep = os.path.join(ETY, name + '.json')
+    et = json.load(open(ep, encoding='utf-8'))
+    et['model'] = key
+    if texture:
+        et['texture'] = texture
+    json.dump(et, open(ep, 'w', encoding='utf-8'), indent=1)
+
+
+def extra_models():
+    """Humanoid NPCs, alt-model fish and the hand-baked shiny squid from Java renderers."""
+    ent = json.load(open(os.path.join(ROOT, 'gen/entities.json')))['entities']
+    const2id = {v.get('const'): k for k, v in ent.items() if v.get('const')}
+    render = open(os.path.join(SRC, 'client/AoAEntityRendering.java')).read()
+    made = 0
+    # 1. humanoid NPCs: defineLayer(..., humanoidLayerDefinition()).defaultMobRenderer(HumanoidModel::new, "textures/..")
+    for line in render.splitlines():
+        if line.strip().startswith('//'):
+            continue
+        m = re.search(r'(\w+) = new EntityRendererPackage<>\(.*humanoidLayerDefinition\(\)\)\.defaultMobRenderer\(HumanoidModel::new, "([^"]+)"', line)
+        if not m:
+            continue
+        eid = const2id.get(m.group(1))
+        if not eid:
+            continue
+        tex = 'aoa3:' + m.group(2)[len('textures/'):-4]
+        ep = os.path.join(ETY, eid + '.json')
+        if not os.path.exists(ep) or 'model' in json.load(open(ep)):
+            continue
+        write_model(eid, humanoid_geo(), tex)
+        print('humanoid', eid, tex)
+        made += 1
+    # 2. fish variants sharing a base geo via withAltModel
+    for line in render.splitlines():
+        m = re.search(r'(\w+) = new GeckoLibRendererPackage<>\(.*DefaultedEntityGeoModel<\w+>\(AdventOfAscension\.id\("([^"]+)"\)\)\.withAltModel\(AdventOfAscension\.id\("([^"]+)"\)\)', line)
+        if not m:
+            continue
+        eid = const2id.get(m.group(1))
+        if not eid:
+            continue
+        own, alt = m.group(2), m.group(3)
+        base = os.path.basename(alt)
+        gp = os.path.join(GEO, 'entity', alt + '.geo.json')
+        if not os.path.exists(gp):
+            gp = os.path.join(GEO, 'entity', alt + '.geo.json')
+        ep = os.path.join(ETY, eid + '.json')
+        if not os.path.exists(ep) or 'model' in json.load(open(ep)):
+            continue
+        if not os.path.exists(gp):
+            print('missing alt geo', alt)
+            continue
+        texf = os.path.join(ROOT, 'assets/aoa3/textures/entity', own + '.png')
+        if not os.path.exists(texf):
+            print('missing texture', own)
+            continue
+        write_model(eid, json.load(open(gp, encoding='utf-8')), 'aoa3:entity/' + own)
+        print('fish', eid, 'geo', base)
+        made += 1
+    # 3. shiny squid
+    ep = os.path.join(ETY, 'shiny_squid.json')
+    if os.path.exists(ep) and 'model' not in json.load(open(ep)):
+        write_model('shiny_squid', squid_geo(), 'aoa3:entity/animal/shiny_squid')
+        print('squid shiny_squid')
+        made += 1
+    print('extra models', made)
+
+
 def main():
     files = find_geo_files()
     # extra geo files from the 1.21.1 jar not present locally
@@ -265,6 +362,7 @@ def main():
             print('modeled(1.21)', name, 'texture', tex)
             made += 1
     print('new models', made)
+    extra_models()
 
 
 def find_texture(name):

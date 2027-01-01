@@ -82,3 +82,22 @@ pub const ABILITIES: [AbilityDef; 64] = [
     AbilityDef { skill: 9, id: "stun_strike", level: 91, base: 0.0f32, per: 0.0f32, f1: 30.0f32, f2: 40.0f32, f3: 0.0f32, text: "", flag: false },
     AbilityDef { skill: 9, id: "level_restriction", level: 100, base: 0.0f32, per: 0.0f32, f1: 0.0f32, f2: 0.0f32, f3: 0.0f32, text: "aoa3:helm_of_the_warrior", flag: false },
 ];
+
+/// Entity type ids for the loader's `weak_to_*` entity tags. The AoA3 1.20.1
+/// and 1.21.1 jars ship none of these tag files, so they stay empty unless a
+/// data pack fills them; `entity_in_tag` implements the lookup either way.
+pub const ENTITY_TAG_LISTS: &[(&str, &[&str])] = &[
+    ("forge:weak_to_melee", &[]),
+    ("forge:weak_to_ranged", &[]),
+    ("forge:weak_to_explosions", &[]),
+    ("forge:weak_to_magic", &[]),
+];
+
+pub fn entity_in_tag(tag: &str, kind: &str) -> bool {
+    for (t, list) in ENTITY_TAG_LISTS {
+        if *t == tag {
+            return list.contains(&kind);
+        }
+    }
+    false
+}

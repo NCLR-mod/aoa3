@@ -158,8 +158,9 @@ fn use_weapon(
 
     match spec.kind {
         // Bows are `minecraft:bow` and the vanilla bow fires them; crossbows are
-        // the vanilla crossbow's load-then-fire; vulcanes answer a melee hit.
-        KIND_BOW | KIND_CROSSBOW | KIND_VULCANE => return None,
+        // the vanilla crossbow's load-then-fire.
+        KIND_BOW | KIND_CROSSBOW => return None,
+        KIND_VULCANE => return cast_vulcane(host, spec, event, player, entity, living, &group),
         KIND_STAFF => return cast_staff(host, spec, event, player, entity, living, &stack, &group),
         KIND_THROWN => {
             let place = ItemPlace::PlayerHand {
@@ -264,6 +265,68 @@ fn cast_staff(
     let _ = entity;
     hurt_weapon(host, living, event.hand);
     let _ = player.set_item_cooldown(host, group, 24);
+    Some(InteractionResult::Success)
+}
+
+/// Vulcanes: right-click with 50+ Rage strikes the last mob that hurt the
+/// player for `damage * (1 + (rage - 50) / 100)` (x1.5 with
+/// `vulcane_damage_increase`), applies the vulcane's extra effect and spends
+/// all Rage.
+fn cast_vulcane(
+    host: &mut dyn ServerHost,
+    spec: &WeaponSpec,
+    event: &UseItemEvent<'_>,
+    player: PlayerRef,
+    entity: EntityRef,
+    living: LivingRef,
+    group: &str,
+) -> Option<InteractionResult> {
+    let uuid = event.player;
+    let Some(g) = crate::growth::peek(uuid) else {
+        return Some(InteractionResult::Consume);
+    };
+    if g.rage < 50.0 {
+        let _ = player.action_bar(host, Text::literal("Not enough Rage"));
+        return Some(InteractionResult::Consume);
+    }
+    let Some(attacker_id) = crate::growth::last_attacker_of(uuid) else {
+        let _ = player.action_bar(host, Text::literal("No recent attacker"));
+        return Some(InteractionResult::Consume);
+    };
+    let Some(target) = host.entity(attacker_id as u32) else {
+        return Some(InteractionResult::Consume);
+    };
+    let mut damage = spec.damage * (1.0 + (g.rage - 50.0) / 100.0);
+    if let Some((_, _, v)) = crate::growth::unlocked(&g, "vulcane_damage_increase").first().copied() {
+        damage *= v.max(1.0);
+    }
+    let _ = target.hurt(
+        host,
+        "minecraft:player_attack",
+        damage,
+        None,
+        Some(entity),
+    );
+    for (effect, ticks, level) in spec.effects {
+        if let Some(key) = host.effect_key(effect) {
+            let active = ActiveEffect::new(
+                key,
+                *ticks as i32,
+                (*level as i32 - 1).max(0),
+                false,
+                true,
+                true,
+            );
+            if spec.id == "battle_vulcane" {
+                let _ = living.add_effect(host, &active);
+            } else if let Some(tl) = host.living(target) {
+                let _ = tl.add_effect(host, &active);
+            }
+        }
+    }
+    let _ = crate::growth::consume_rage(host, player, uuid, g.rage);
+    hurt_weapon(host, living, event.hand);
+    let _ = player.set_item_cooldown(host, group, 10);
     Some(InteractionResult::Success)
 }
 

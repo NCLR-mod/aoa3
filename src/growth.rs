@@ -113,6 +113,21 @@ fn dealt() -> &'static Mutex<HashMap<(u128, u32), f32>> {
     S.get_or_init(Default::default)
 }
 
+/// Last entity that hurt each player: player uuid -> attacker entity id.
+fn last_attacker() -> &'static Mutex<HashMap<u128, i32>> {
+    static S: OnceLock<Mutex<HashMap<u128, i32>>> = OnceLock::new();
+    S.get_or_init(Default::default)
+}
+
+/// The entity that last hurt this player (vulcanes strike it back).
+pub fn last_attacker_of(uuid: u128) -> Option<i32> {
+    last_attacker()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .get(&uuid)
+        .copied()
+}
+
 fn double_drops(drops: &mut Vec<ItemStack>) {
     let mut extras = Vec::new();
     for stack in drops.iter_mut() {
@@ -578,6 +593,31 @@ fn apply_attributes(host: &mut dyn ServerHost, entity: EntityRef, g: &mut Growth
 
 // ---------------------------------------------------------------- hooks
 
+/// `living_jump_power`: `jump_boost` raises the player's jump power.
+pub fn on_jump_power(event: &mut LivingJumpPowerEvent<'_>) {
+    if event.kind != "minecraft:player" {
+        return;
+    }
+    let Some(uuid) = eid_to_uuid()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .get(&(event.entity as i32))
+        .copied()
+    else {
+        return;
+    };
+    let Some(g) = peek(uuid) else {
+        return;
+    };
+    let mut bonus = 0.0f32;
+    for (_, _, v) in unlocked(&g, "jump_boost") {
+        bonus += v;
+    }
+    if bonus > 0.0 {
+        event.power *= 1.0 + bonus;
+    }
+}
+
 /// `living_jump`: dexterity xp for jumping (sprinting jumps count 1.3x).
 pub fn on_jump(event: &LivingJumpEvent<'_>) {
     if event.kind != "minecraft:player" {
@@ -716,6 +756,12 @@ pub fn on_damage_pre(event: &mut LivingDamagePreEvent<'_>) {
             .copied()
         {
             if let Some(mut g) = peek(uuid) {
+                if event.source.causing != 0 {
+                    last_attacker()
+                        .lock()
+                        .unwrap_or_else(|e| e.into_inner())
+                        .insert(uuid, event.source.causing);
+                }
                 let taken = container.original().max(0.0);
                 if taken > 0.0 {
                     g.rage = (g.rage + taken).min(RAGE_MAX);
@@ -745,6 +791,31 @@ pub fn on_damage_pre(event: &mut LivingDamagePreEvent<'_>) {
             .copied()
         {
             if let Some(mut g) = peek(uuid) {
+                // entity_tag_damage_bonus_*: bonus damage vs tagged entities.
+                if event.kind != "minecraft:player" {
+                    let dt = event.source.damage_type;
+                    let aid = if dt.contains("explosion") {
+                        "entity_tag_damage_bonus_explosion"
+                    } else if dt.contains("magic") {
+                        "entity_tag_damage_bonus_magic"
+                    } else if dt.contains("arrow")
+                        || dt.contains("projectile")
+                        || dt.contains("gun")
+                        || dt.contains("thrown")
+                        || dt.contains("ranged")
+                        || dt.contains("shot")
+                    {
+                        "entity_tag_damage_bonus_projectile"
+                    } else {
+                        "entity_tag_damage_bonus_melee"
+                    };
+                    for (_, a, v) in unlocked(&g, aid) {
+                        if crate::growth_gen::entity_in_tag(a.text, event.kind) {
+                            let _ = container.scale_original(1.0 + v);
+                            break;
+                        }
+                    }
+                }
                 let dmg = container.new_damage().max(0.0);
                 if dmg > 0.0 {
                     if g.spirit < SPIRIT_MAX {
@@ -929,7 +1000,10 @@ pub fn on_enchant_item(host: &mut dyn ServerHost, event: &mut PlayerEnchantItemE
     commit(host, player, event.player, g);
 }
 
-/// `player_break_speed`: `hard_block_speed_increase` speeds up hard blocks.
+/// `player_break_speed`: `hard_block_speed_increase` speeds up hard blocks and
+/// `harvest_speed_boost` speeds up any block while Energy covers the per-tick
+/// drain (the original toggles it with the ability key; here it stays on while
+/// the Energy lasts).
 pub fn on_break_speed(host: &mut dyn ServerHost, event: &mut PlayerBreakSpeedEvent) -> Flow {
     let Some(uuid) = eid_to_uuid()
         .lock()
@@ -939,28 +1013,47 @@ pub fn on_break_speed(host: &mut dyn ServerHost, event: &mut PlayerBreakSpeedEve
     else {
         return Flow::Continue;
     };
-    let Some(g) = peek(uuid) else {
+    let Some(mut g) = peek(uuid) else {
         return Flow::Continue;
     };
+    let mut speed = event.original_speed;
+    let mut dirty = false;
     let mut boost = 0.0f32;
     for (_, _, v) in unlocked(&g, "hard_block_speed_increase") {
         boost += v;
     }
-    if boost <= 0.0 {
-        return Flow::Continue;
-    }
-    if let Some(st) = host.block_state_from_id(event.state) {
-        let id = host.block_state_string(st).unwrap_or_default();
-        let short = id.split('[').next().unwrap_or("");
-        if short.contains("stone")
-            || short.contains("ore")
-            || short.contains("deepslate")
-            || short.contains("obsidian")
-            || short.contains("netherrack")
-            || short.contains("terracotta")
-        {
-            event.new_speed = event.original_speed * (1.0 + boost);
+    if boost > 0.0 {
+        if let Some(st) = host.block_state_from_id(event.state) {
+            let id = host.block_state_string(st).unwrap_or_default();
+            let short = id.split('[').next().unwrap_or("");
+            if short.contains("stone")
+                || short.contains("ore")
+                || short.contains("deepslate")
+                || short.contains("obsidian")
+                || short.contains("netherrack")
+                || short.contains("terracotta")
+            {
+                speed *= 1.0 + boost;
+            }
         }
+    }
+    if let Some((_, a, _)) = unlocked(&g, "harvest_speed_boost").first().copied() {
+        let lv = g.skills[SK_EXTRACTION].level as f32;
+        let drain = (ENERGY_REGEN + a.f2 - a.f3 * lv).max(0.0);
+        let creative = host.player(uuid).and_then(|p| p.is_creative(host)) == Some(true);
+        if creative || g.energy >= drain {
+            if !creative && drain > 0.0 {
+                g.energy = (g.energy - drain).max(0.0);
+                g.e_delay = g.e_delay.max(ENERGY_HIT_DELAY);
+                g.dirty = true;
+                dirty = true;
+            }
+            speed *= a.f1.max(1.0);
+        }
+    }
+    event.new_speed = speed;
+    if dirty {
+        put(uuid, g);
     }
     Flow::Continue
 }
@@ -1024,6 +1117,10 @@ pub fn on_logout(event: &PlayerLoggedOutEvent<'_>) {
         .unwrap_or_else(|e| e.into_inner())
         .remove(&event.player);
     pending_bow()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .remove(&event.player);
+    last_attacker()
         .lock()
         .unwrap_or_else(|e| e.into_inner())
         .remove(&event.player);

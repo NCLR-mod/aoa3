@@ -4,5 +4,7 @@
   "minecraft:max_health": 4.0
  },
  "width": 0.7,
- "height": 0.4
+ "height": 0.4,
+ "model": "aoa3:purple_gemtrap#main",
+ "texture": "aoa3:entity/animal/fish/purple_gemtrap"
 }

@@ -6,5 +6,7 @@
   "minecraft:follow_range": 16.0
  },
  "width": 0.5625,
- "height": 2.0
+ "height": 2.0,
+ "model": "aoa3:crystal_trader#main",
+ "texture": "aoa3:entity/npc/trader/crystal_trader"
 }
