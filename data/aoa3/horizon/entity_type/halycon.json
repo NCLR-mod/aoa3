@@ -4,5 +4,6 @@
   "minecraft:max_health": 20.0
  },
  "width": 0.9,
- "height": 1.4
+ "height": 1.4,
+ "model": "aoa3:empty#main"
 }

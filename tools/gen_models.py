@@ -308,6 +308,32 @@ def extra_models():
     print('extra models', made)
 
 
+def empty_placeholder():
+    """The 173 original placeholder mobs (JankyJankTempRendererToPreventCrashesWhileInDev)
+    draw nothing in the original: point them at an empty baked model so the template
+    species' model is not drawn either."""
+    key = 'aoa3:empty#main'
+    json.dump({key: {'pose': [0.0] * 6 + [1.0] * 3, 'polygons': [], 'normals': [], 'children': {}}},
+              open(os.path.join(MODELS, 'empty.json'), 'w', encoding='utf-8'), separators=(',', ':'))
+    ent = json.load(open(os.path.join(ROOT, 'gen/entities.json')))['entities']
+    modeled = set(f[:-5] for f in os.listdir(MODELS) if f != 'empty.json')
+    n = 0
+    for name, v in ent.items():
+        if v.get('kind') == 'projectile' or name in modeled:
+            continue
+        ep = os.path.join(ETY, name + '.json')
+        if not os.path.exists(ep):
+            continue
+        et = json.load(open(ep, encoding='utf-8'))
+        if et.get('model'):
+            continue
+        et['model'] = key
+        et.pop('texture', None)
+        json.dump(et, open(ep, 'w', encoding='utf-8'), indent=1)
+        n += 1
+    print('empty placeholders', n)
+
+
 def main():
     files = find_geo_files()
     # extra geo files from the 1.21.1 jar not present locally
@@ -363,6 +389,7 @@ def main():
             made += 1
     print('new models', made)
     extra_models()
+    empty_placeholder()
 
 
 def find_texture(name):

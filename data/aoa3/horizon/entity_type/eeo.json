@@ -4,5 +4,6 @@
   "minecraft:movement_speed": 0.3
  },
  "width": 0.375,
- "height": 1.25
+ "height": 1.25,
+ "model": "aoa3:empty#main"
 }

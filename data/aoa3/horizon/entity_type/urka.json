@@ -6,5 +6,6 @@
   "minecraft:knockback_resistance": 0.4
  },
  "width": 1.2,
- "height": 1.5
+ "height": 1.5,
+ "model": "aoa3:empty#main"
 }

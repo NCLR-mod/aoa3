@@ -9,5 +9,6 @@
  },
  "fire_immune": true,
  "width": 0.59375,
- "height": 2.125
+ "height": 2.125,
+ "model": "aoa3:empty#main"
 }

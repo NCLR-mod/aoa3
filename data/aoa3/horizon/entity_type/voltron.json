@@ -9,5 +9,6 @@
   "minecraft:armor": 1.5
  },
  "width": 0.7,
- "height": 2.0
+ "height": 2.0,
+ "model": "aoa3:empty#main"
 }

@@ -8,5 +8,6 @@
   "minecraft:follow_range": 16.0
  },
  "width": 1.5,
- "height": 2.375
+ "height": 2.375,
+ "model": "aoa3:empty#main"
 }
