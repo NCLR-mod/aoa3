@@ -178,6 +178,7 @@ pub fn clear() {
     pending_bow().lock().unwrap_or_else(|e| e.into_inner()).clear();
     arrows().lock().unwrap_or_else(|e| e.into_inner()).clear();
     dealt().lock().unwrap_or_else(|e| e.into_inner()).clear();
+    *damage_tags().lock().unwrap_or_else(|e| e.into_inner()) = None;
 }
 
 // ---------------------------------------------------------------- formulas
@@ -388,7 +389,7 @@ fn save(host: &mut dyn ServerHost, player: PlayerRef, g: &Growth) {
     let _ = player.set_persistent_data(host, root);
 }
 
-fn fetch(host: &mut dyn ServerHost, player: PlayerRef, uuid: u128) -> Growth {
+pub(crate) fn fetch(host: &mut dyn ServerHost, player: PlayerRef, uuid: u128) -> Growth {
     if let Some(g) = store().lock().unwrap_or_else(|e| e.into_inner()).get(&uuid) {
         return g.clone();
     }
@@ -411,7 +412,7 @@ pub fn peek(uuid: u128) -> Option<Growth> {
         .cloned()
 }
 
-fn commit(host: &mut dyn ServerHost, player: PlayerRef, uuid: u128, mut g: Growth) {
+pub(crate) fn commit(host: &mut dyn ServerHost, player: PlayerRef, uuid: u128, mut g: Growth) {
     if g.dirty {
         save(host, player, &g);
         g.dirty = false;
@@ -455,6 +456,25 @@ pub fn consume_rage(host: &mut dyn ServerHost, player: PlayerRef, uuid: u128, co
     true
 }
 
+/// `AoAResource.Instance.consume(cost, true)` for Energy, as the key-triggered
+/// abilities use it (DoubleJump, InnervationDodge): creative players spend
+/// nothing; otherwise the pool is drained even when it cannot cover the cost
+/// (`setValue(max(0, current - amount))`), the empty delay is added when it
+/// reaches zero, and the call reports whether the full cost was covered.
+/// The caller holds the cached Growth and commits it.
+pub fn spend_energy(g: &mut Growth, creative: bool, cost: f32) -> bool {
+    if creative || cost <= 0.0 {
+        return true;
+    }
+    let current = g.energy;
+    g.energy = (current - cost).max(0.0);
+    if g.energy <= 0.0 {
+        g.e_delay = (g.e_delay + ENERGY_EMPTY_DELAY).min(1200);
+    }
+    g.dirty = true;
+    current >= cost
+}
+
 // ---------------------------------------------------------------- tick
 
 pub fn on_tick(host: &mut dyn ServerHost, player: PlayerRef) {
@@ -473,7 +493,11 @@ pub fn on_tick(host: &mut dyn ServerHost, player: PlayerRef) {
         .insert(uuid, eid);
 
     let mut g = fetch(host, player, uuid);
+    if entity.on_ground(host) == Some(true) {
+        crate::abilities::landed(uuid);
+    }
     g.tick_n = g.tick_n.wrapping_add(1);
+    refresh_damage_tags(host, g.tick_n);
     let (e0, r0, s0) = (g.energy, g.rage, g.spirit);
 
     // Energy: +0.3/tick after the delay runs out.
@@ -539,6 +563,7 @@ pub fn on_tick(host: &mut dyn ServerHost, player: PlayerRef) {
         save(host, player, &g);
         g.dirty = false;
     }
+    crate::sync::on_server_tick(host, player, uuid, &g);
     put(uuid, g);
 }
 
@@ -593,6 +618,22 @@ fn apply_attributes(host: &mut dyn ServerHost, entity: EntityRef, g: &mut Growth
 
 // ---------------------------------------------------------------- hooks
 
+/// Sum of the unlocked `jump_boost` rows.
+fn jump_boost_bonus(g: &Growth) -> f32 {
+    let mut bonus = 0.0f32;
+    for (_, _, v) in unlocked(g, "jump_boost") {
+        bonus += v;
+    }
+    bonus
+}
+
+/// `LivingEntity.getJumpPower` as this port models it: the base 0.42 scaled by
+/// the block's jump factor (`Entity.getBlockJumpFactor`, e.g. 0.5 on honey)
+/// and raised by the unlocked `jump_boost` rows (as `on_jump_power` does).
+pub fn jump_power(g: &Growth, block_factor: f32) -> f32 {
+    0.42 * block_factor * (1.0 + jump_boost_bonus(g))
+}
+
 /// `living_jump_power`: `jump_boost` raises the player's jump power.
 pub fn on_jump_power(event: &mut LivingJumpPowerEvent<'_>) {
     if event.kind != "minecraft:player" {
@@ -609,10 +650,7 @@ pub fn on_jump_power(event: &mut LivingJumpPowerEvent<'_>) {
     let Some(g) = peek(uuid) else {
         return;
     };
-    let mut bonus = 0.0f32;
-    for (_, _, v) in unlocked(&g, "jump_boost") {
-        bonus += v;
-    }
+    let bonus = jump_boost_bonus(&g);
     if bonus > 0.0 {
         event.power *= 1.0 + bonus;
     }
@@ -639,8 +677,10 @@ pub fn on_jump(event: &LivingJumpEvent<'_>) {
     }
 }
 
-/// `living_fall`: `fall_damage_reduction` rows cut the fall multiplier for
-/// falls whose distance is within the row's [min_height, max_height].
+/// `living_fall`: `DoubleJump.handlePlayerFall` lowers a landing that followed
+/// an air jump by the jump's height (`jumpPower * 10`) and restores the air
+/// jump; `fall_damage_reduction` rows cut the fall multiplier for falls whose
+/// distance is within the row's [min_height, max_height].
 pub fn on_fall(event: &mut LivingFallEvent<'_>) {
     if event.kind != "minecraft:player" {
         return;
@@ -656,6 +696,9 @@ pub fn on_fall(event: &mut LivingFallEvent<'_>) {
     let Some(g) = peek(uuid) else {
         return;
     };
+    if let Some(power) = crate::abilities::take_air_jump(uuid) {
+        event.distance -= power as f64 * 10.0;
+    }
     for (_, a, value) in unlocked(&g, "fall_damage_reduction") {
         if event.distance >= a.f1 as f64 && event.distance <= a.f2 as f64 {
             event.multiplier *= (1.0 - value).clamp(0.0, 1.0);
@@ -715,10 +758,129 @@ fn item_id(host: &dyn Host, stack: &ItemStack) -> String {
     full
 }
 
+/// The damage type id in `namespace:path` form.
+fn damage_type_id(raw: &str) -> String {
+    if raw.contains(':') {
+        raw.to_owned()
+    } else {
+        format!("minecraft:{raw}")
+    }
+}
+
+/// `DamageUtil.isPhysicalDamage` per damage type id: not in
+/// `#minecraft:bypasses_armor`, not in `#minecraft:is_explosion`, not
+/// `minecraft:thorns`, and not environmental damage (which needs no entity; a
+/// melee hit always has one). The damage hooks only lend the hit's level host,
+/// which has no registry-tag reads, so the table is resolved through `Host`
+/// on the player tick and cached.
+fn damage_tags() -> &'static Mutex<Option<HashMap<String, bool>>> {
+    static S: OnceLock<Mutex<Option<HashMap<String, bool>>>> = OnceLock::new();
+    S.get_or_init(Default::default)
+}
+
+fn resolve_damage_tags(host: &dyn ServerHost) -> HashMap<String, bool> {
+    let mut map = HashMap::new();
+    let Some(ids) = host.registry_entries("minecraft:damage_type") else {
+        return map;
+    };
+    for id in ids {
+        let name = id.to_string();
+        let Some(entry) = host.registry_entry("minecraft:damage_type", &name) else {
+            continue;
+        };
+        let physical = name != "minecraft:thorns"
+            && host.registry_entry_in_tag(&entry, "minecraft:bypasses_armor") != Some(true)
+            && host.registry_entry_in_tag(&entry, "minecraft:is_explosion") != Some(true);
+        map.insert(name, physical);
+    }
+    map
+}
+
+/// Resolves the damage type tag table when it is missing or every 600 ticks
+/// (a data reload may change the tags).
+fn refresh_damage_tags(host: &dyn ServerHost, tick_n: u64) {
+    let stale = {
+        let cache = damage_tags().lock().unwrap_or_else(|e| e.into_inner());
+        cache.is_none() || tick_n % 600 == 0
+    };
+    if !stale {
+        return;
+    }
+    let resolved = resolve_damage_tags(host);
+    if !resolved.is_empty() {
+        *damage_tags().lock().unwrap_or_else(|e| e.into_inner()) = Some(resolved);
+    }
+}
+
+/// `DamageUtil.isMeleeDamage`: an entity hit that is its own direct source and
+/// is physical damage (`DamageUtil.isPhysicalDamage`: not
+/// `#minecraft:bypasses_armor`, not `#minecraft:is_explosion`, not
+/// `minecraft:thorns`). The exact tag table is the cached registry read; while
+/// it is still unresolved the damage type name stands in for the families.
+fn is_melee_damage(source: &HurtSource<'_>) -> bool {
+    if source.causing == 0 || source.direct != source.causing {
+        return false;
+    }
+    let dt = damage_type_id(source.damage_type);
+    if let Some(&physical) = damage_tags()
+        .lock()
+        .unwrap_or_else(|e| e.into_inner())
+        .as_ref()
+        .and_then(|cache| cache.get(&dt))
+    {
+        return physical;
+    }
+    !(dt.contains("explosion")
+        || dt.contains("fire")
+        || dt.contains("lava")
+        || dt.contains("hot_floor")
+        || dt.contains("fall")
+        || dt.contains("drown")
+        || dt.contains("magic")
+        || dt.contains("arrow")
+        || dt.contains("projectile")
+        || dt.contains("thrown")
+        || dt.contains("sonic")
+        || dt.contains("starve")
+        || dt.contains("cactus")
+        || dt.contains("freeze")
+        || dt.contains("out_of_world")
+        || dt.contains("lightning")
+        || dt.contains("cramming")
+        || dt.contains("in_wall")
+        || dt.contains("fly_into_wall")
+        || dt.contains("thorns")
+        || dt.contains("wither")
+        || dt.contains("generic")
+        || dt.contains("indirect")
+        || dt.contains("sweet_berry")
+        || dt.contains("stalagmite")
+        || dt.contains("dry_out")
+        || dt.contains("campfire"))
+}
+
 /// `living_damage_pre`: bow damage scaling and the damage-driven resource
-/// changes (Rage on taking a hit, Energy hit delay, Spirit on dealing damage).
+/// changes (Rage on taking a hit, Energy hit delay, Spirit on dealing damage);
+/// a melee hit inside a dodge's 5 tick window is cancelled.
 pub fn on_damage_pre(event: &mut LivingDamagePreEvent<'_>) {
     let container = &mut *event.container;
+    // --- InnervationDodge.handlePreIncomingAttack: cancel a melee hit while
+    // the dodge window is open, before any of the hit's effects run.
+    if event.kind == "minecraft:player" && is_melee_damage(event.source) {
+        let uuid = eid_to_uuid()
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .get(&event.entity)
+            .copied();
+        let dodging = uuid.is_some_and(|uuid| {
+            peek(uuid).is_some_and(|g| crate::abilities::dodge_active(uuid, g.tick_n))
+        });
+        if dodging {
+            let _ = container.scale_original(0.0);
+            return;
+        }
+    }
+
     // --- bow damage: AoA arrows carry the bow's own damage, not vanilla's 2.0.
     if event.source.damage_type.ends_with("arrow") {
         let direct = event.source.direct.max(0) as u32;

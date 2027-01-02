@@ -5,9 +5,11 @@
 //! 3.7.1 resource jar. This crate adds all 21 playable dimensions with their
 //! sky and terrain settings, realmstone-activated portals on the Carved Rune of
 //! Power, and portal travel between the Overworld and each dimension.
+mod abilities;
 mod ai;
 mod growth;
 mod growth_gen;
+mod sync;
 mod trades;
 mod trades_gen;
 mod weapons;
@@ -304,6 +306,8 @@ impl Hooks for Mod {
             let settings = dimension_settings(dim);
             r.register_dimension(dim, settings);
         }
+        abilities::register(r);
+        sync::register(r);
         ai::register(r);
         weapons::register(r);
     }
@@ -354,6 +358,23 @@ impl Hooks for Mod {
             tick_portal(host, event.player);
             growth::on_tick(host, event.player);
         }
+    }
+
+    fn input_key(&self, host: &mut dyn ClientHost, event: &mut InputKeyEvent<'_>) {
+        abilities::on_input_key(host, event);
+    }
+
+    fn client_tick_post(&self, _host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
+        abilities::on_client_tick();
+    }
+
+    fn client_level_unload(&self, _host: &mut dyn ClientHost, _event: &mut ClientLevelUnloadEvent<'_>) {
+        abilities::on_client_level_unload();
+        sync::clear_client();
+    }
+
+    fn player_action(&self, host: &mut dyn ServerHost, event: &mut PlayerActionEvent<'_>) {
+        abilities::on_player_action(host, event);
     }
 
     fn living_entity_use_item_stop(
@@ -413,6 +434,8 @@ impl Hooks for Mod {
     }
 
     fn player_logged_out(&self, _host: &mut dyn ServerHost, event: &mut PlayerLoggedOutEvent<'_>) {
+        abilities::on_logout(event.player);
+        sync::on_logout(event.player);
         growth::on_logout(event);
     }
 
@@ -456,6 +479,8 @@ impl Hooks for Mod {
         ai::on_server_stopped();
         weapons::clear_shots();
         growth::clear();
+        abilities::clear();
+        sync::clear();
         portal_ticks().lock().unwrap_or_else(|e| e.into_inner()).clear();
         cooldowns().lock().unwrap_or_else(|e| e.into_inner()).clear();
         landing_portal().lock().unwrap_or_else(|e| e.into_inner()).clear();
