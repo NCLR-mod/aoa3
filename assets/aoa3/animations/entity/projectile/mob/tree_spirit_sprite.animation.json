@@ -1,0 +1,26 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"misc.living": {
+			"loop": true,
+			"bones": {
+				"tail": {
+					"rotation": {
+						"vector": [0, "query.yaw_speed * 5", 0]
+					}
+				},
+				"tail2": {
+					"rotation": {
+						"vector": [0, "query.yaw_speed * 5", 0]
+					}
+				},
+				"ring": {
+					"rotation": {
+						"vector": [0, 0, "query.anim_time * 360"]
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}

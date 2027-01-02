@@ -1,0 +1,42 @@
+{
+  "description": {
+    "translate": "enchantment.aoa3.sever"
+  },
+  "supported_items": [
+    "aoa3:lelyetian_greatblade",
+    "aoa3:tidal_greatblade",
+    "aoa3:baron_greatblade",
+    "aoa3:runic_greatblade",
+    "aoa3:goofy_greatblade",
+    "aoa3:lunar_greatblade",
+    "aoa3:royal_greatblade",
+    "aoa3:haunted_greatblade",
+    "aoa3:creepoid_greatblade",
+    "aoa3:millennium_greatblade",
+    "aoa3:rosidian_greatblade",
+    "aoa3:noxious_greatblade",
+    "aoa3:underworld_greatblade",
+    "aoa3:coral_greatblade",
+    "aoa3:crystal_greatblade",
+    "aoa3:shroomic_greatblade",
+    "aoa3:subterranean_greatblade",
+    "aoa3:primordial_greatblade",
+    "aoa3:gods_greatblade",
+    "aoa3:lyonic_greatblade"
+  ],
+  "weight": 5,
+  "max_level": 5,
+  "min_cost": {
+    "base": 6,
+    "per_level_above_first": 5
+  },
+  "max_cost": {
+    "base": 26,
+    "per_level_above_first": 5
+  },
+  "anvil_cost": 2,
+  "slots": [
+    "mainhand"
+  ],
+  "effects": {}
+}

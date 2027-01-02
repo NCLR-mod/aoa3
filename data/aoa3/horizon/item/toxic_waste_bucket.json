@@ -1,6 +1,0 @@
-{
- "template": "minecraft:paper",
- "components": {
-  "minecraft:item_model": "aoa3:toxic_waste_bucket"
- }
-}

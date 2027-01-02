@@ -1,6 +1,0 @@
-{
- "template": "minecraft:paper",
- "components": {
-  "minecraft:item_model": "aoa3:tar_bucket"
- }
-}

@@ -102,6 +102,16 @@ fn count_in_inventory(host: &dyn Host, player: PlayerRef, item_id: &str) -> u32 
         .sum()
 }
 
+fn ench_level(stack: &ItemStack, id: &str) -> u32 {
+    stack
+        .enchantments()
+        .iter()
+        .filter(|(e, _)| e == id)
+        .map(|(_, l)| *l)
+        .max()
+        .unwrap_or(0)
+}
+
 fn hurt_weapon(host: &mut dyn ServerHost, living: LivingRef, hand: Hand) {
     let slot = match hand {
         Hand::Main => EquipmentSlot::MainHand,
@@ -131,10 +141,15 @@ fn spawn_shot(
         KIND_STAFF => "aoa3:magic_projectile",
         _ => "aoa3:gun",
     };
+    let mut damage = spec.damage;
+    let shell = ench_level(stack, "aoa3:shell");
+    if shell > 0 && matches!(spec.kind, KIND_GUN | KIND_SNIPER | KIND_SHOTGUN) {
+        damage *= 1.0 + 0.1 * shell as f32;
+    }
     shots().lock().unwrap_or_else(|e| e.into_inner()).insert(
         proj.entity().id(),
         Shot {
-            damage: spec.damage,
+            damage,
             owner: Some(entity),
             damage_type,
         },
@@ -194,8 +209,14 @@ fn use_weapon(
             return Some(InteractionResult::Consume);
         }
     }
-    if spec.kind == KIND_BLASTER && spec.energy > 0.0
-        && !crate::growth::consume_spirit(host, player, event.player, spec.energy)
+    let recharge = ench_level(&stack, "aoa3:recharge");
+    let energy_cost = if recharge > 0 {
+        spec.energy * (1.0 - 0.07 * recharge as f32).max(0.0)
+    } else {
+        spec.energy
+    };
+    if spec.kind == KIND_BLASTER && energy_cost > 0.0
+        && !crate::growth::consume_spirit(host, player, event.player, energy_cost)
     {
         let _ = player.action_bar(host, Text::literal("Not enough Spirit"));
         return Some(InteractionResult::Consume);
@@ -208,11 +229,17 @@ fn use_weapon(
         KIND_CANNON => 1.3,
         _ => 2.2,
     };
-    let inaccuracy = match spec.kind {
+    let mut inaccuracy = match spec.kind {
         KIND_SHOTGUN => 1.6,
         KIND_CANNON | KIND_SNIPER => 0.1,
         _ => 0.4,
     };
+    if spec.kind == KIND_SHOTGUN {
+        let form = ench_level(&stack, "aoa3:form");
+        if form > 0 {
+            inaccuracy *= (1.0 - 0.15 * form as f32).max(0.0);
+        }
+    }
     if !spawn_shot(host, spec, living, entity, &stack, power, inaccuracy) {
         return Some(InteractionResult::Consume);
     }
@@ -234,16 +261,26 @@ fn cast_staff(
     group: &str,
 ) -> Option<InteractionResult> {
     // Every rune the staff lists must be in the inventory; take them all.
+    // Archmage lowers each rune cost (min 1); Greed raises it by 2.
+    let archmage = ench_level(stack, "aoa3:archmage") as i32;
+    let greed = ench_level(stack, "aoa3:greed") > 0;
+    let need_of = |need: u8| -> u32 {
+        let mut n = need as i32 - archmage + if greed { 2 } else { 0 };
+        if n < 1 {
+            n = 1;
+        }
+        n as u32
+    };
     for (rune, need) in spec.runes {
         let id = format!("aoa3:{rune}");
-        if count_in_inventory(host, player, &id) < *need as u32 {
+        if count_in_inventory(host, player, &id) < need_of(*need) {
             let _ = player.action_bar(host, Text::literal(format!("Requires {}", rune.replace('_', " "))));
             return Some(InteractionResult::Consume);
         }
     }
     for (rune, need) in spec.runes {
         let id = format!("aoa3:{rune}");
-        for _ in 0..*need {
+        for _ in 0..need_of(*need) {
             if !take_from_inventory(host, player, event.player, &id) {
                 break;
             }

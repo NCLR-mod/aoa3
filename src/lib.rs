@@ -7,8 +7,10 @@
 //! Power, and portal travel between the Overworld and each dimension.
 mod abilities;
 mod ai;
+mod content;
 mod growth;
 mod growth_gen;
+mod recipes_gen;
 mod sync;
 mod trades;
 mod trades_gen;
@@ -310,6 +312,23 @@ impl Hooks for Mod {
         sync::register(r);
         ai::register(r);
         weapons::register(r);
+        content::register(r);
+    }
+
+    fn register_commands(&self, host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
+        content::register_commands(host, event);
+    }
+
+    fn run_mod_command(&self, host: &mut dyn ServerHost, event: &mut RunModCommandEvent<'_>) -> Flow {
+        content::run_command(host, event)
+    }
+
+    fn should_apply_effect_tick_this_tick(&self, host: &dyn Host, event: &mut ShouldApplyEffectTickThisTickEvent) {
+        content::should_tick_effect(host, event);
+    }
+
+    fn apply_effect_tick(&self, host: &dyn Host, event: &mut ApplyEffectTickEvent<'_>) {
+        content::effect_tick(host, event);
     }
 
     fn hears_projectile_impacts(&self, _host: &dyn Host, event: &mut HearsProjectileImpactsEvent) {

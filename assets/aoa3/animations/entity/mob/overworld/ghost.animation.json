@@ -1,0 +1,86 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"misc.idle": {
+			"loop": true,
+			"bones": {
+				"bone": {
+					"position": {
+						"vector": [0, "math.sin(query.anim_time * 100)", 0]
+					}
+				},
+				"hair1": {
+					"rotation": {
+						"vector": ["math.sin(query.anim_time * 200) * 5", 0, 0]
+					}
+				},
+				"hair2": {
+					"rotation": {
+						"vector": ["math.cos(query.anim_time * 200) * 5", 0, 0]
+					}
+				},
+				"right_arm": {
+					"rotation": {
+						"vector": ["math.cos(query.anim_time * 100) * 5", 0, "math.sin(query.anim_time * 100) * 5"]
+					}
+				},
+				"dress": {
+					"rotation": {
+						"vector": ["math.cos(query.anim_time * 200) * 5", 0, 0]
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"vector": ["math.cos(query.anim_time * 100) * 5", 0, "math.sin(query.anim_time * 100) * -5"]
+					}
+				}
+			}
+		},
+		"attack.swing": {
+			"animation_length": 0.5,
+			"bones": {
+				"head": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, "math.sin(query.anim_time * 1600) * 10"]
+						},
+						"0.5": {
+							"vector": [0, 0, "math.sin(query.anim_time * 1600) * 10"]
+						}
+					}
+				},
+				"right_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.1667": {
+							"vector": [-60, 0, 5],
+							"easing": "easeInBack"
+						},
+						"0.5": {
+							"vector": [0, 0, 0],
+							"easing": "easeInSine"
+						}
+					}
+				},
+				"left_arm": {
+					"rotation": {
+						"0.0": {
+							"vector": [0, 0, 0]
+						},
+						"0.1667": {
+							"vector": [-60, 0, -5],
+							"easing": "easeInBack"
+						},
+						"0.5": {
+							"vector": [0, 0, 0],
+							"easing": "easeInSine"
+						}
+					}
+				}
+			}
+		}
+	},
+	"geckolib_format_version": 2
+}
